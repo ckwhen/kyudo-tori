@@ -17,6 +17,8 @@ export const shinsas = pgTable("shinsas", {
   deliveryMethodType: integer("delivery_method_type").notNull(),
   startAt: timestamp("start_at", { mode: "string" }),
   note: text("note"),
+  sourceUrl: text("source_url"),
+  sourcePageUrl: text("source_page_url"),
   federationId: uuid("federation_id")
     .references(() => federations.id, { onDelete: 'set null' }),
   kyudojoId: uuid("kyudojo_id")
