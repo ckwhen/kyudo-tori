@@ -1,6 +1,6 @@
 import {
   sql, asc, inArray,
-  eq, lt, and, gte, desc
+  eq, ne, lt, and, gte, desc
 } from "drizzle-orm";
 import { db } from "@/database";
 import {
@@ -163,7 +163,9 @@ export async function getFilterOptionsGroup(): Promise<ActionResponse<FilterOpti
         .from(ranks)
         .where(and(
           gte(ranks.weight, 0),
-          lt(ranks.weight, 50)
+          lt(ranks.weight, 50),
+          // 公告列的是受審入口，「級」已併入無指定，不提供篩選
+          ne(ranks.code, 'kyo')
         ))
         .orderBy(asc(ranks.weight))
     ]);
