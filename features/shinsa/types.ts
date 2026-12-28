@@ -61,7 +61,7 @@ export type ShinsaData = {
   deliveryMethodType: number | null,
   note: string | null,
   ranks: RankResponse[],
-  createdAt: Date,
+  createdAt: Date | null,
   federationId: string | null,
   kyudojoId: string | null,
   federation: FederationResponse | null,
