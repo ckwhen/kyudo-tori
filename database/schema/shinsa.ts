@@ -1,7 +1,7 @@
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
   pgTable,
-  unique, index, primaryKey,
+  unique, index, primaryKey, foreignKey,
   text, timestamp, uuid,
   varchar, integer
 } from "drizzle-orm/pg-core";
@@ -19,39 +19,45 @@ export const shinsas = pgTable("shinsas", {
   note: text("note"),
   sourceUrl: text("source_url"),
   sourcePageUrl: text("source_page_url"),
-  federationId: uuid("federation_id")
-    .references(() => federations.id, { onDelete: 'set null' }),
-  kyudojoId: uuid("kyudojo_id")
-    .references(() => kyudojos.id, { onDelete: 'set null' }),
+  federationId: uuid("federation_id"),
+  kyudojoId: uuid("kyudojo_id"),
   createdAt: timestamp("created_at", { withTimezone: true })
-    .defaultNow()
-    .notNull(),
+    .default(sql`CURRENT_TIMESTAMP`),
   updatedAt: timestamp("updated_at", { withTimezone: true })
-    .defaultNow()
-    .notNull(),
+    .default(sql`CURRENT_TIMESTAMP`),
 }, (table) => [
-  {
-    uniqueShinsa: unique("unique_shinsa").on(table.name, table.location, table.startAt),
-  },
-  {
-    idxShinsasFederationId: index("idx_shinsas_federation_id").on(table.federationId),
-  },
-  {
-    idxShinsasKyudojoId: index("idx_shinsas_kyudojo_id").on(table.kyudojoId),
-  }
+  unique("unique_shinsa").on(table.name, table.location, table.startAt),
+  index("idx_shinsas_federation_id").on(table.federationId),
+  index("idx_shinsas_kyudojo_id").on(table.kyudojoId),
+  foreignKey({
+    name: "fk_shinsas_federation",
+    columns: [table.federationId],
+    foreignColumns: [federations.id],
+  }).onDelete('set null'),
+  foreignKey({
+    name: "fk_shinsas_kyudojo",
+    columns: [table.kyudojoId],
+    foreignColumns: [kyudojos.id],
+  }).onDelete('set null'),
 ]);
 
 export const ranksShinsas = pgTable("ranks_shinsas", {
   shinsaId: uuid("shinsa_id")
-    .notNull()
-    .references(() => shinsas.id, { onDelete: 'cascade' }),
+    .notNull(),
   rankId: uuid("rank_id")
-    .notNull()
-    .references(() => ranks.id),
+    .notNull(),
 }, (table) => [
-  {
-    pk: primaryKey({ columns: [ table.shinsaId, table.rankId ] }),
-  }
+  primaryKey({ name: "ranks_shinsas_pkey", columns: [ table.shinsaId, table.rankId ] }),
+  foreignKey({
+    name: "ranks_shinsas_shinsa_id_fkey",
+    columns: [table.shinsaId],
+    foreignColumns: [shinsas.id],
+  }).onDelete('cascade'),
+  foreignKey({
+    name: "ranks_shinsas_rank_id_fkey",
+    columns: [table.rankId],
+    foreignColumns: [ranks.id],
+  }),
 ]);
 
 export const shinsasRelations = relations(shinsas, ({ many, one }) => ({
