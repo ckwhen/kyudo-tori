@@ -19,6 +19,7 @@ export const shinsas = pgTable("shinsas", {
   note: text("note"),
   sourceUrl: text("source_url"),
   sourcePageUrl: text("source_page_url"),
+  infoStage: integer("info_stage").notNull().default(0),
   federationId: uuid("federation_id"),
   kyudojoId: uuid("kyudojo_id"),
   createdAt: timestamp("created_at", { withTimezone: true })
