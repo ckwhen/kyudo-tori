@@ -96,7 +96,11 @@ export async function getFilteredShinsas({
             WHEN ${shinsas.startAt} < ${nowStr} THEN ${shinsas.startAt}
             ELSE NULL
             END DESC NULLS LAST
-          `
+          `,
+          // 同一天的審查需要固定順序，否則跨頁可能重複或漏掉
+          asc(federations.prefectureCode),
+          asc(shinsas.name),
+          asc(shinsas.id)
         ),
       db
         .select({ count: sql<number>`count(*)` })
