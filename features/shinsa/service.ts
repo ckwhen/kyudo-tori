@@ -150,6 +150,48 @@ export async function getFilteredShinsas({
   });
 }
 
+export async function getShinsaById(id: string): Promise<ActionResponse<ShinsaData | null>> {
+  return safeDatabaseCall(async () => {
+    const [ row ] = await db
+      .select({
+        shinsa: shinsas,
+        federation: federations,
+        kyudojo: kyudojos,
+        region: regions,
+        prefecture: prefectures,
+      })
+      .from(shinsas)
+      .leftJoin(federations, eq(shinsas.federationId, federations.id))
+      .leftJoin(regions, eq(federations.regionId, regions.id))
+      .leftJoin(prefectures, eq(federations.prefectureCode, prefectures.code))
+      .leftJoin(kyudojos, eq(shinsas.kyudojoId, kyudojos.id))
+      .where(eq(shinsas.id, id));
+
+    if (!row) {
+      return { data: null, meta: {} };
+    }
+
+    const shinsaRanks = await db
+      .select({ rank: ranks })
+      .from(ranksShinsas)
+      .innerJoin(ranks, eq(ranksShinsas.rankId, ranks.id))
+      .where(eq(ranksShinsas.shinsaId, id))
+      .orderBy(asc(ranks.weight));
+
+    const { shinsa, region, prefecture, federation, kyudojo } = row;
+
+    return {
+      data: {
+        ...shinsa,
+        kyudojo,
+        ranks: shinsaRanks.map((r) => r.rank),
+        federation: federation ? { ...federation, region, prefecture } : null,
+      },
+      meta: {}
+    };
+  });
+}
+
 export async function getFilterOptionsGroup(): Promise<ActionResponse<FilterOptionsGroupData>> {
   return safeDatabaseCall(async () => {
     const [ rawRegions, rawRanks ] = await Promise.all([

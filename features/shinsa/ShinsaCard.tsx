@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
-import { useFormatter, useTranslations } from 'next-intl';
-import { MapPinned, Feather } from 'lucide-react';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { CalendarPlus, MapPinned, Feather } from 'lucide-react';
 import {
   getCurrentUTCDate,
   getDateByTimezone,
@@ -8,6 +8,7 @@ import {
   TWO_MONTHS_IN_DAYS,
   DEFAULT_DATE_TEXT,
 } from '@/shared/utils/date';
+import { buildCalendarEvent, buildGoogleCalendarUrl, canAddToCalendar } from './calendar';
 import { ShinsaData } from './types';
 
 const SHINSA_STATUSES = {
@@ -53,8 +54,9 @@ function getShinsaStatus(startAtJSTObj: dayjs.Dayjs | null): ShinsaStatusType {
   return status;
 }
 
-export default function ShinsaCard({
-  data: {
+export default function ShinsaCard({ data }: Props) {
+  const {
+    id,
     name,
     location,
     startAt,
@@ -63,8 +65,8 @@ export default function ShinsaCard({
     kyudojo,
     note,
     infoStage
-  }
-}: Props) {
+  } = data;
+  const locale = useLocale();
   const format = useFormatter();
   const tCard = useTranslations('shinsa_card');
   const tParams = useTranslations('parameters');
@@ -85,6 +87,14 @@ export default function ShinsaCard({
 
   const status = getShinsaStatus(startAtJSTObj);
   const infoStageKey = infoStage >= 1 ? 'youkou_published' : 'outline';
+  const calendarEvent = canAddToCalendar(startAt)
+    ? buildCalendarEvent(data, {
+        locale,
+        siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
+        tCard,
+        tParams,
+      })
+    : null;
 
   const renderRankGrid = () => {
     return (
@@ -204,6 +214,30 @@ export default function ShinsaCard({
           )}
         </div>
       </div>
+      {calendarEvent && (
+        <div className="relative z-10 mt-5 border-t border-ink/5 pt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+          <span className="inline-flex items-center gap-1 text-ink/60">
+            <CalendarPlus className="w-4 h-4 shrink-0" />
+            {tCard('calendar.add')}
+          </span>
+          <a
+            href={buildGoogleCalendarUrl(calendarEvent)}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-moss hover:underline"
+          >
+            {tCard('calendar.google')}
+          </a>
+          <a
+            // LINE 內建瀏覽器無法開啟 .ics，用 LINE 官方參數改由外部瀏覽器開啟
+            href={`/${locale}/api/shinsa/${id}/calendar?openExternalBrowser=1`}
+            rel="nofollow"
+            className="font-medium text-moss hover:underline"
+          >
+            {tCard('calendar.ics')}
+          </a>
+        </div>
+      )}
     </li>
   );
 }

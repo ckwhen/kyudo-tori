@@ -46,6 +46,20 @@
       "outline": "概要のみ",
       "youkou_published": "実施要項発表済み"
     },
+    "calendar": {
+      "add": "カレンダーに追加",
+      "google": "Google カレンダー",
+      "ics": ".ics",
+      "title_prefix": "【弓道審査】",
+      "start_time_notice": "開始時間・申込方法は公式の実施要項をご確認ください",
+      "ranks": "段位：{ranks}",
+      "rank_separator": "、",
+      "official_page": "公式ページ：{url}",
+      "official_pdf": "PDF：{url}",
+      "no_official_link": "公式リンク未収録",
+      "updated_at": "データ更新日：{date}",
+      "snapshot_notice": "この予定は自動更新されません。公式発表を優先してください"
+    },
     "federations": {
       "hokkaido": "北海道弓道連盟", "sapporo": "札幌弓道連盟", "eniwa": "恵庭弓道連盟", "otaru": "小樽弓道連盟", "chitose": "千歳弓道連盟",
       "aomori": "青森県弓道連盟", "iwate": "岩手県弓道連盟", "miyagi": "宮城県弓道連盟", "akita": "秋田県弓道連盟", "yamagata": "山形県弓道連盟",
