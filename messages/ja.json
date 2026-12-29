@@ -42,6 +42,10 @@
     "unknown_federation": "未知の連盟",
     "start_date": "実施日",
     "location_name": "場所",
+    "info_stage": {
+      "outline": "概要のみ",
+      "youkou_published": "実施要項発表済み"
+    },
     "federations": {
       "hokkaido": "北海道弓道連盟", "sapporo": "札幌弓道連盟", "eniwa": "恵庭弓道連盟", "otaru": "小樽弓道連盟", "chitose": "千歳弓道連盟",
       "aomori": "青森県弓道連盟", "iwate": "岩手県弓道連盟", "miyagi": "宮城県弓道連盟", "akita": "秋田県弓道連盟", "yamagata": "山形県弓道連盟",

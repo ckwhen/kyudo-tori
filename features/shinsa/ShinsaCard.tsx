@@ -20,6 +20,10 @@ const statusColorMap = {
   [SHINSA_STATUSES.RECENT]: 'text-[#D9A013]/20',
   [SHINSA_STATUSES.HISTORY]: 'text-[#7A828A]/20',
 };
+const infoStageStyleMap = {
+  outline: 'border-dashed border-ink/30 text-ink/70',
+  youkou_published: 'border-moss/40 bg-moss/5 text-moss',
+};
 
 type ShinsaStatusType = (typeof SHINSA_STATUSES)[keyof typeof SHINSA_STATUSES];
 
@@ -57,7 +61,8 @@ export default function ShinsaCard({
     ranks,
     federation,
     kyudojo,
-    note
+    note,
+    infoStage
   }
 }: Props) {
   const format = useFormatter();
@@ -79,6 +84,7 @@ export default function ShinsaCard({
   }
 
   const status = getShinsaStatus(startAtJSTObj);
+  const infoStageKey = infoStage >= 1 ? 'youkou_published' : 'outline';
 
   const renderRankGrid = () => {
     return (
@@ -167,6 +173,11 @@ export default function ShinsaCard({
         <h4 className="text-base md:text-lg font-serif font-bold text-ink mb-2 leading-snug group-hover:text-moss transition-colors line-clamp-2 min-h-14">
           {name}
         </h4>
+        <div className="mb-3">
+          <span className={`inline-block border rounded-sm px-2 py-0.5 text-xs font-medium ${infoStageStyleMap[infoStageKey]}`}>
+            {tCard(`info_stage.${infoStageKey}`)}
+          </span>
+        </div>
         <div className="space-y-4 text-xs md:text-sm text-ink/80 border-t border-ink/5 pt-5">
           {ranks && ranks.length > 0 && renderRankGrid()}
           <div className="flex flex-col gap-0.5">
