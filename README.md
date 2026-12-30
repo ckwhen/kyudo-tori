@@ -31,7 +31,7 @@
 
 發現資料有誤，請透過網站的[聯絡頁](https://kyudo-tori.vercel.app/zh-tw/contact)告知。
 
-## 技術棧
+## Tech Stack
 
 | 項目 | 使用技術 |
 |---|---|
