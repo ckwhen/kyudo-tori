@@ -9,7 +9,7 @@ export const DEFAULT_DATE_TEXT = '--';
 export const UTC_TIMEZONE = 'Etc/UTC';
 export const JST_TIMEZONE = 'Asia/Tokyo';
 export const DATETIME_FORMAT = 'YYYY-MM-DD HH:mm:ss';
-export const TWO_MONTHS_IN_DAYS = 60;
+export const DATE_FORMAT = 'YYYY-MM-DD';
 
 const formatter = new Intl.DateTimeFormat('en', { month: 'long' });
 export const MONTH_KEYS = Array.from({ length: 12 }, (_, i) => (
@@ -18,6 +18,10 @@ export const MONTH_KEYS = Array.from({ length: 12 }, (_, i) => (
 
 export function getCurrentUTCDate(): dayjs.Dayjs {
   return dayjs.utc();
+}
+
+export function getTodayInJapan(): string {
+  return getCurrentUTCDate().tz(JST_TIMEZONE).format(DATE_FORMAT);
 }
 
 export function getDateByTimezone(

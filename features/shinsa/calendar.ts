@@ -2,11 +2,12 @@ import dayjs from 'dayjs';
 import {
   getCurrentUTCDate,
   getDateByTimezone,
+  getTodayInJapan,
+  DATE_FORMAT,
   JST_TIMEZONE,
 } from '@/shared/utils/date';
 import type { ShinsaData } from './types';
 
-const DATE_FORMAT = 'YYYY-MM-DD';
 const REMINDER_DAYS = 60;
 const ICS_LINE_MAX_BYTES = 75;
 
@@ -29,10 +30,6 @@ export type CalendarEvent = {
   endDate: string;
   hasReminder: boolean;
 };
-
-function getTodayInJapan(): string {
-  return getCurrentUTCDate().tz(JST_TIMEZONE).format(DATE_FORMAT);
-}
 
 // 資料只有日期沒有時間，直接取日期文字，不做時區換算，避免跨時區變成前後一天
 function getEventDate(startAt: string | null): string | null {

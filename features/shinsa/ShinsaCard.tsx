@@ -1,57 +1,30 @@
-import dayjs from 'dayjs';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { CalendarPlus, MapPinned, Feather } from 'lucide-react';
 import {
-  getCurrentUTCDate,
   getDateByTimezone,
+  getTodayInJapan,
   JST_TIMEZONE,
-  TWO_MONTHS_IN_DAYS,
   DEFAULT_DATE_TEXT,
 } from '@/shared/utils/date';
 import { buildCalendarEvent, buildGoogleCalendarUrl, canAddToCalendar } from './calendar';
-import { ShinsaData } from './types';
+import type { ShinsaData, ShinsaTime } from './types';
 
-const SHINSA_STATUSES = {
-  FUTURE: "FUTURE",
-  RECENT: "RECENT",
-  HISTORY: "HISTORY"
-} as const;
-const statusColorMap = {
-  [SHINSA_STATUSES.FUTURE]: 'text-[#2D6A4F]/30',
-  [SHINSA_STATUSES.RECENT]: 'text-[#D9A013]/20',
-  [SHINSA_STATUSES.HISTORY]: 'text-[#7A828A]/20',
+const timeColorMap: Record<ShinsaTime, string> = {
+  upcoming: 'text-[#2D6A4F]/30',
+  history: 'text-[#7A828A]/20',
 };
 const infoStageStyleMap = {
   outline: 'border-dashed border-ink/30 text-ink/70',
   youkou_published: 'border-moss/40 bg-moss/5 text-moss',
 };
 
-type ShinsaStatusType = (typeof SHINSA_STATUSES)[keyof typeof SHINSA_STATUSES];
-
 type Props = {
   data: ShinsaData;
 }
 
-function getShinsaStatus(startAtJSTObj: dayjs.Dayjs | null): ShinsaStatusType {
-  const now = getCurrentUTCDate().tz(JST_TIMEZONE);
-
-  let status: ShinsaStatusType = SHINSA_STATUSES.FUTURE;
-
-  if (!startAtJSTObj || !startAtJSTObj.isValid()) {
-    return SHINSA_STATUSES.FUTURE;
-  }
-
-  const diffDays = startAtJSTObj.diff(now, 'day');
-
-  if (diffDays < 0) {
-    status = SHINSA_STATUSES.HISTORY;
-  } else if (diffDays <= TWO_MONTHS_IN_DAYS) {
-    status = SHINSA_STATUSES.RECENT;
-  } else {
-    status = SHINSA_STATUSES.FUTURE;
-  }
-
-  return status;
+// 與列表查詢的規則一致：日期早於日本今天才算歷史，日期未定算即將舉辦
+function getShinsaTime(startAt: string | null): ShinsaTime {
+  return startAt && startAt.slice(0, 10) < getTodayInJapan() ? 'history' : 'upcoming';
 }
 
 export default function ShinsaCard({ data }: Props) {
@@ -85,7 +58,6 @@ export default function ShinsaCard({ data }: Props) {
       });
   }
 
-  const status = getShinsaStatus(startAtJSTObj);
   const infoStageKey = infoStage >= 1 ? 'youkou_published' : 'outline';
   const calendarEvent = canAddToCalendar(startAt)
     ? buildCalendarEvent(data, {
@@ -162,7 +134,7 @@ export default function ShinsaCard({ data }: Props) {
       <div className="absolute right-4 top-4 z-0 pointer-events-none transition-colors duration-300">
         <Feather
           strokeWidth={1.5}
-          className={`w-16 h-16 ${statusColorMap[status]}`}
+          className={`w-16 h-16 ${timeColorMap[getShinsaTime(startAt)]}`}
         />
       </div>
 

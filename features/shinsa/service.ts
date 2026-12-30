@@ -1,6 +1,6 @@
 import {
   sql, asc, inArray,
-  eq, ne, lt, and, gte, desc
+  eq, ne, lt, and, or, gte, desc, isNull
 } from "drizzle-orm";
 import { db } from "@/database";
 import {
@@ -9,12 +9,7 @@ import {
 } from '@/database/schema';
 import type { ActionResponse } from "@/shared/utils/types";
 import { safeDatabaseCall } from "@/shared/utils/error-handler";
-import {
-  getCurrentUTCDate,
-  JST_TIMEZONE,
-  TWO_MONTHS_IN_DAYS,
-  DATETIME_FORMAT,
-} from '@/shared/utils/date';
+import { getTodayInJapan } from '@/shared/utils/date';
 import type {
   ShinsaRequest,
   ShinsaData,
@@ -28,7 +23,14 @@ export async function getFilteredShinsas({
   ...filters
 }: ShinsaRequest): Promise<ActionResponse<ShinsaData[], ShinsaMetaData>> {
   return safeDatabaseCall(async () => {
-    const whereConditions = [];
+    const isHistory = filters.time === 'history';
+    const today = getTodayInJapan();
+    // 當天的審查與日期未定的審查都算即將舉辦
+    const whereConditions = [
+      isHistory
+        ? lt(shinsas.startAt, today)
+        : or(gte(shinsas.startAt, today), isNull(shinsas.startAt)),
+    ];
 
     if (filters.prefectures && filters.prefectures.length > 0) {
       whereConditions.push(inArray(federations.prefectureCode, filters.prefectures));
@@ -67,36 +69,12 @@ export async function getFilteredShinsas({
       .leftJoin(kyudojos, eq(shinsas.kyudojoId, kyudojos.id))
       .where(and(...whereConditions));
 
-    const now = getCurrentUTCDate().tz(JST_TIMEZONE);
-    const twoMonthsLater = now.add(TWO_MONTHS_IN_DAYS, 'day');
-
-    const nowStr = now.format(DATETIME_FORMAT);
-    const twoMonthsStr = twoMonthsLater.format(DATETIME_FORMAT);
-
     const [ rows, countResult ] = await Promise.all([
       baseQuery
         .limit(limit)
         .offset(offset)
         .orderBy(
-          sql`
-            CASE
-            WHEN ${shinsas.startAt} > ${twoMonthsStr} THEN 0
-            WHEN ${shinsas.startAt} >= ${nowStr} AND ${shinsas.startAt} <= ${twoMonthsStr} THEN 1
-            ELSE 2
-            END
-          `,
-          sql`
-            CASE
-            WHEN ${shinsas.startAt} >= ${nowStr} THEN ${shinsas.startAt}
-            ELSE NULL
-            END ASC NULLS LAST
-          `,
-          sql`
-            CASE
-            WHEN ${shinsas.startAt} < ${nowStr} THEN ${shinsas.startAt}
-            ELSE NULL
-            END DESC NULLS LAST
-          `,
+          isHistory ? desc(shinsas.startAt) : asc(shinsas.startAt),
           // 同一天的審查需要固定順序，否則跨頁可能重複或漏掉
           asc(federations.prefectureCode),
           asc(shinsas.name),
@@ -109,11 +87,13 @@ export async function getFilteredShinsas({
         .where(and(...whereConditions))
     ]);
 
+    const total = countResult[0]?.count ? Number(countResult[0].count) : 0;
+
+    // 頁碼超出範圍時也回傳實際總數，讓畫面能區分「沒有資料」和「頁碼太大」
     if (rows.length === 0) {
-      return { data: [], meta: { total: 0 } };
+      return { data: [], meta: { total } };
     }
 
-    const total = countResult[0]?.count ? Number(countResult[0].count) : 0;
     const shinsaIds = rows.map((r) => r.shinsa.id);
 
     const allRanks = await db

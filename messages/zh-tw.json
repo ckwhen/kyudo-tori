@@ -26,13 +26,19 @@
   },
   "shinsa_dashboard": {
     "filter": "篩選條件",
-    "showing_all_info": "目前顯示所有審查資訊",
+    "no_filters": "未套用篩選條件",
     "remove_condition": "移除 {condition} 條件",
     "clear_all": "全部清除",
-    "shinsa_status": {
-      "future": "超過 2 個月",
-      "recent": "即將舉辦",
+    "time": {
+      "upcoming": "即將舉辦",
       "history": "歷史資料"
+    },
+    "empty": {
+      "upcoming": "沒有符合條件的即將舉辦審查",
+      "history": "沒有符合條件的歷史資料",
+      "page_out_of_range": "這一頁沒有資料",
+      "view_history": "查看歷史資料",
+      "back_to_first_page": "回到第一頁"
     }
   },
   "shinsa_card": {

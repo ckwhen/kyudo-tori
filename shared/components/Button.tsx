@@ -14,7 +14,7 @@ export default function Button({
     <button
       type={type}
       className={`
-        px-3 min-h-9.5 rounded-sm
+        px-3 min-h-9 rounded-sm
         bg-white border border-ink/10 text-ink/80 text-sm font-medium shadow-2xs
         transition-all duration-200 cursor-pointer select-none
         hover:border-moss/40 hover:text-moss
