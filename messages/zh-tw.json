@@ -46,7 +46,7 @@
     "default_kyudojo": "指定弓道場",
     "unknown_prefecture": "未知縣市",
     "unknown_federation": "未知連盟",
-    "start_date": "日期",
+    "start_date": "日本當地日期",
     "location_name": "地點",
     "info_stage": {
       "outline": "僅概要資訊",

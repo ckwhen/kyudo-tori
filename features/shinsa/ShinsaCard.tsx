@@ -54,7 +54,6 @@ export default function ShinsaCard({ data }: Props) {
         month: 'long',
         day: 'numeric',
         timeZone: JST_TIMEZONE,
-        timeZoneName: 'short',
       });
   }
 
