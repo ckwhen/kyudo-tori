@@ -2,7 +2,7 @@
 
 日本弓道審查資訊的查詢網站。把各地弓道連盟分散的審查公告整理成一致的格式，方便依地區、段位和月份查詢。
 
-**網站：https://kyudo-tori.vercel.app**（繁體中文、日文、英文）
+**網站：[https://kyudo-tori.vercel.app](https://kyudo-tori.vercel.app)**（繁體中文、日文、英文）
 
 > 本站是個人專案，不是弓道連盟的官方網站。日期、段位和報名方式請以各連盟的官方公告為準。
 
@@ -86,7 +86,7 @@
    pnpm dev
    ```
 
-   開啟 http://localhost:3000。新資料庫沒有審查資料，所以列表會是空的；資料需要由 [shinsa-tori](https://github.com/ckwhen/shinsa-tori) 匯入。
+   開啟 `http://localhost:3000`。新資料庫沒有審查資料，所以列表會是空的；資料需要由 [shinsa-tori](https://github.com/ckwhen/shinsa-tori) 匯入。
 
 ### 環境變數
 
