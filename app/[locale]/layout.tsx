@@ -1,28 +1,26 @@
 import { ReactNode } from 'react';
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
-import { Toaster } from "sonner";
+import { Toaster } from 'sonner';
 import { routing, locales, Locale } from '@/i18n/routing';
 import { Header, Footer } from '@/shared/components';
 import { type PageLocaleParams } from '@/shared/utils/types';
 import { services as shinsaServices } from '@/features/shinsa';
 
-import "@/app/globals.css";
+import '@/app/globals.css';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params
-}: PageLocaleParams): Promise<Metadata> {
+export async function generateMetadata({ params }: PageLocaleParams): Promise<Metadata> {
   const resolvedParams = await params;
   const { locale } = resolvedParams;
 
-  const tMetadata = await getTranslations({ locale, namespace: "metadata" });
+  const tMetadata = await getTranslations({ locale, namespace: 'metadata' });
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
   return {
@@ -31,11 +29,11 @@ export async function generateMetadata({
     alternates: {
       canonical: `${siteUrl}/${locale}`,
       languages: {
-        "zh-tw": `${siteUrl}/zh-tw`,
+        'zh-tw': `${siteUrl}/zh-tw`,
         ja: `${siteUrl}/ja`,
         en: `${siteUrl}/en`,
-        "x-default": `${siteUrl}/en`
-      }
+        'x-default': `${siteUrl}/en`,
+      },
     },
     openGraph: {
       type: 'website',
@@ -48,13 +46,10 @@ export async function generateMetadata({
 }
 
 type LayoutProps = PageLocaleParams & {
-  children: ReactNode,
+  children: ReactNode;
 };
 
-export default async function LocaleLayout({
-  children,
-  params
-}: Readonly<LayoutProps>) {
+export default async function LocaleLayout({ children, params }: Readonly<LayoutProps>) {
   const { locale } = await params;
 
   if (!routing.locales.includes(locale as Locale)) {
@@ -68,21 +63,14 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <body className="antialiased flex flex-col min-h-screen">
-        <Toaster
-          position="top-center"
-          closeButton
-        />
+      <body className="flex min-h-screen flex-col antialiased">
+        <Toaster position="top-center" closeButton />
         <NextIntlClientProvider messages={messages}>
           <Header />
 
-          <div className="grow">
-            {children}
-          </div>
+          <div className="grow">{children}</div>
 
-          <Footer
-            latestSyncAt={latestSyncAtRes?.data || null}
-          />
+          <Footer latestSyncAt={latestSyncAtRes?.data || null} />
         </NextIntlClientProvider>
       </body>
     </html>

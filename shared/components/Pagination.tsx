@@ -13,13 +13,7 @@ type Props = {
   isDisabled?: boolean;
 };
 
-export default function Pagination({
-  offset,
-  limit,
-  count,
-  onChange,
-  isDisabled,
-}: Props) {
+export default function Pagination({ offset, limit, count, onChange, isDisabled }: Props) {
   const totalPages = Math.ceil(count / limit);
   const currentPage = Math.floor(offset / limit) + 1;
   const isPaginationDisabled = isDisabled || totalPages === 0;
@@ -50,15 +44,15 @@ export default function Pagination({
   };
 
   return (
-    <div className="flex justify-center gap-2 my-8 [content-visibility:auto]">
+    <div className="my-8 flex justify-center gap-2 [content-visibility:auto]">
       <button
         type="button"
         disabled={isPaginationDisabled || currentPage === 1}
         onClick={() => handleChange(currentPage - 1)}
-        className={`${baseBtnClass} bg-white border border-ink/10 text-ink/70 hover:border-moss/40 hover:text-moss`}
+        className={`${baseBtnClass} border border-ink/10 bg-white text-ink/70 hover:border-moss/40 hover:text-moss`}
         aria-label="上一頁"
       >
-        <ChevronLeft className="w-4 h-4" />
+        <ChevronLeft className="h-4 w-4" />
       </button>
 
       {getVisiblePages().map((page) => {
@@ -72,9 +66,10 @@ export default function Pagination({
             onClick={() => handleChange(page)}
             className={`
               ${baseBtnClass} font-mono
-              ${isCurrent 
-                ? 'bg-moss text-canvas border border-moss shadow-xs' 
-                : 'bg-white border border-ink/10 text-ink/70 hover:border-moss/40 hover:text-moss'
+              ${
+                isCurrent
+                  ? 'border border-moss bg-moss text-canvas shadow-xs'
+                  : 'border border-ink/10 bg-white text-ink/70 hover:border-moss/40 hover:text-moss'
               }
             `}
           >
@@ -87,10 +82,10 @@ export default function Pagination({
         type="button"
         disabled={isPaginationDisabled || currentPage === totalPages}
         onClick={() => handleChange(currentPage + 1)}
-        className={`${baseBtnClass} bg-white border border-ink/10 text-ink/70 hover:border-moss/40 hover:text-moss`}
+        className={`${baseBtnClass} border border-ink/10 bg-white text-ink/70 hover:border-moss/40 hover:text-moss`}
         aria-label="下一頁"
       >
-        <ChevronRight className="w-4 h-4" />
+        <ChevronRight className="h-4 w-4" />
       </button>
     </div>
   );

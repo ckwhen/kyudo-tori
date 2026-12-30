@@ -12,8 +12,8 @@ export default function ContactFormContainer() {
   const locale = useLocale();
   const tContact = useTranslations('contact');
   const { showError, showNotification } = useAppToast();
-  const [ formData, setFormData ] = useState({ name: '', email: '', message: '' });
-  const [ status, setStatus ] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const isFormSubmitting = status === 'submitting';
 
   const handleSubmit = async (e: SubmitEvent) => {
@@ -27,7 +27,7 @@ export default function ContactFormContainer() {
         body: JSON.stringify(formData),
       });
 
-      const result = (await res.json()) as ActionResponse<{ id: string }>
+      const result = (await res.json()) as ActionResponse<{ id: string }>;
 
       if (result.errorCode) {
         showError(result.errorCode);
@@ -45,7 +45,7 @@ export default function ContactFormContainer() {
   const renderForm = () => (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label className="block font-bold text-moss opacity-90 mb-1.5">
+        <label className="mb-1.5 block font-bold text-moss opacity-90">
           {tContact('label_name')}
         </label>
         <input
@@ -54,13 +54,13 @@ export default function ContactFormContainer() {
           disabled={isFormSubmitting}
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          className="w-full bg-canvas/50 border border-zinc-200 rounded-md px-3 py-2 text-sm text-ink focus:outline-none focus:border-moss transition-colors disabled:opacity-50"
+          className="w-full rounded-md border border-zinc-200 bg-canvas/50 px-3 py-2 text-sm text-ink transition-colors focus:border-moss focus:outline-none disabled:opacity-50"
           placeholder={tContact('placeholder_name')}
         />
       </div>
 
       <div>
-        <label className="block font-bold text-moss opacity-90 mb-1.5">
+        <label className="mb-1.5 block font-bold text-moss opacity-90">
           {tContact('label_email')}
         </label>
         <input
@@ -69,13 +69,13 @@ export default function ContactFormContainer() {
           disabled={isFormSubmitting}
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          className="w-full bg-canvas/50 border border-zinc-200 rounded-md px-3 py-2 text-sm text-ink focus:outline-none focus:border-moss transition-colors disabled:opacity-50"
+          className="w-full rounded-md border border-zinc-200 bg-canvas/50 px-3 py-2 text-sm text-ink transition-colors focus:border-moss focus:outline-none disabled:opacity-50"
           placeholder={tContact('placeholder_email')}
         />
       </div>
 
       <div>
-        <label className="block font-bold text-moss opacity-90 mb-1.5">
+        <label className="mb-1.5 block font-bold text-moss opacity-90">
           {tContact('label_message')}
         </label>
         <textarea
@@ -84,7 +84,7 @@ export default function ContactFormContainer() {
           disabled={isFormSubmitting}
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full bg-canvas/50 border border-zinc-200 rounded-md px-3 py-2 text-sm text-ink focus:outline-none focus:border-moss transition-colors resize-none disabled:opacity-50"
+          className="w-full resize-none rounded-md border border-zinc-200 bg-canvas/50 px-3 py-2 text-sm text-ink transition-colors focus:border-moss focus:outline-none disabled:opacity-50"
           placeholder={tContact('placeholder_message')}
         />
       </div>
@@ -92,7 +92,7 @@ export default function ContactFormContainer() {
       <button
         type="submit"
         disabled={isFormSubmitting}
-        className="w-full flex items-center justify-center gap-2 rounded-md bg-moss hover:bg-[#2e3d2d] disabled:bg-zinc-200 disabled:text-zinc-400 text-sm font-semibold text-canvas py-2.5 shadow-sm transition-all active:scale-[0.98]"
+        className="flex w-full items-center justify-center gap-2 rounded-md bg-moss py-2.5 text-sm font-semibold text-canvas shadow-sm transition-all hover:bg-[#2e3d2d] active:scale-[0.98] disabled:bg-zinc-200 disabled:text-zinc-400"
       >
         {isFormSubmitting ? (
           <>
@@ -110,15 +110,11 @@ export default function ContactFormContainer() {
   );
 
   return (
-    <div className="flex flex-col justify-center items-center min-h-[85vh] px-4 py-12 text-ink text-sm">
-      <div className="w-full max-w-md bg-white border border-zinc-200 rounded-sm p-8 shadow-md">
-        <div className="gap-3 mb-6">
-          <h1 className="text-lg font-bold text-ink">
-            {tContact('title')}
-          </h1>
-          <p className="text-zinc-500 mt-0.5">
-            {tContact('subtitle')}
-          </p>
+    <div className="flex min-h-[85vh] flex-col items-center justify-center px-4 py-12 text-sm text-ink">
+      <div className="w-full max-w-md rounded-sm border border-zinc-200 bg-white p-8 shadow-md">
+        <div className="mb-6 gap-3">
+          <h1 className="text-lg font-bold text-ink">{tContact('title')}</h1>
+          <p className="mt-0.5 text-zinc-500">{tContact('subtitle')}</p>
         </div>
         {renderForm()}
       </div>

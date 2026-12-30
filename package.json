@@ -2,6 +2,7 @@
   "name": "kyudo-tori",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.6.5",
   "author": {
     "name": "Chih Kai Wen",
     "email": "ckwen1988@gmail.com"
@@ -10,7 +11,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.tsx\"",
+    "format:check": "prettier --check \"**/*.tsx\""
   },
   "dependencies": {
     "dayjs": "^1.11.21",
@@ -34,6 +37,8 @@
     "drizzle-kit": "^0.31.10",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
+    "prettier": "3.10.3",
+    "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

@@ -2,9 +2,7 @@ import { ReactNode } from 'react';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { type PageLocaleParams } from '@/shared/utils/types';
 
-export default async function AboutPage({
-  params
-}: PageLocaleParams) {
+export default async function AboutPage({ params }: PageLocaleParams) {
   const resolvedParams = await params;
   const { locale } = resolvedParams;
   const tAbout = await getTranslations('about');
@@ -20,10 +18,10 @@ export default async function AboutPage({
       <h1 className="text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl">
         {tAbout('page_title')}
       </h1>
-      
-      <div className="mt-8 space-y-12 text-neutral-600 leading-7">
+
+      <div className="mt-8 space-y-12 leading-7 text-neutral-600">
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-neutral-900 border-b pb-2">
+          <h2 className="border-b pb-2 text-xl font-semibold text-neutral-900">
             {tAbout('why_title')}
           </h2>
           <p>{tAbout('why_paragraph1')}</p>
@@ -31,7 +29,7 @@ export default async function AboutPage({
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-neutral-900 border-b pb-2">
+          <h2 className="border-b pb-2 text-xl font-semibold text-neutral-900">
             {tAbout('tech_title')}
           </h2>
           <p>{tAbout.rich('tech_paragraph1', { bold: renderStrongText })}</p>
@@ -39,5 +37,5 @@ export default async function AboutPage({
         </section>
       </div>
     </main>
-  )
+  );
 }
