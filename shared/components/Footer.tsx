@@ -3,12 +3,14 @@ import { Link } from '@/i18n/navigation';
 import { SquareArrowOutUpRight, Mail, CupSoda } from 'lucide-react';
 import { SUPPORTED_PREFECTURE_CODES } from '@/shared/utils/constants';
 import { getDateByTimezone, UTC_TIMEZONE, DEFAULT_DATE_TEXT } from '@/shared/utils/date';
+import { tw } from '@/shared/utils/tw';
 
 const WISH_FORM_URLS: Record<string, string> = {
   'zh-tw': 'https://forms.gle/fh9eKgpa6Fk1cDkx7',
   ja: 'https://forms.gle/gJTq8edY4JpkNAB16',
   en: 'https://forms.gle/ahgNoAbMoVJMoevq7',
 };
+const titleClass = tw`font-bold tracking-widest text-canvas uppercase`;
 
 type Props = {
   latestSyncAt: string | null;
@@ -35,9 +37,7 @@ export default function Footer({ latestSyncAt }: Props) {
     <footer className="mt-auto border-t border-canvas/10 bg-ink py-8 text-sm text-canvas/70">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 md:grid-cols-3">
         <div className="space-y-2 md:pl-16">
-          <h4 className="font-bold tracking-widest text-canvas uppercase">
-            {tFooter('title_sitemap')}
-          </h4>
+          <h4 className={titleClass}>{tFooter('title_sitemap')}</h4>
           <ul className="space-y-2">
             <li>
               <Link href="/" className="transition-colors hover:text-gold">
@@ -53,9 +53,7 @@ export default function Footer({ latestSyncAt }: Props) {
         </div>
 
         <div className="space-y-2">
-          <h4 className="font-bold tracking-widest text-canvas uppercase">
-            {tFooter('title_changelog')}
-          </h4>
+          <h4 className={titleClass}>{tFooter('title_changelog')}</h4>
           <div>
             <div className="text-gold">
               {tFooter('last_proofread', { date: formatLatestSyncAt })}
@@ -82,9 +80,7 @@ export default function Footer({ latestSyncAt }: Props) {
         </div>
 
         <div className="space-y-2">
-          <h4 className="font-bold tracking-widest text-canvas uppercase">
-            {tFooter('title_contact_support')}
-          </h4>
+          <h4 className={titleClass}>{tFooter('title_contact_support')}</h4>
           <ul className="space-y-2">
             <li>
               <Link

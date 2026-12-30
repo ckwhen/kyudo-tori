@@ -76,10 +76,10 @@ export default function LocaleSwitcher() {
       {isOpen && (
         <div
           className={`
-          animate-in fade-in absolute right-0 z-50 mt-2 min-w-50 origin-top-right
-          rounded-md bg-white py-1 shadow-lg
-          ring-1 ring-black/5 duration-100 focus:outline-none
-        `}
+            absolute right-0 z-50 mt-2 min-w-50
+            rounded-md bg-white py-1 shadow-lg
+            ring-1 ring-black/5 focus:outline-none
+          `}
         >
           {langOptions.map((option) => (
             <button
@@ -87,8 +87,8 @@ export default function LocaleSwitcher() {
               type="button"
               onClick={() => handleLocaleChange(option.code)}
               className={`
-                transition-color flex w-full cursor-pointer items-center justify-between
-                px-4 py-2 text-left text-sm duration-150 
+                flex w-full cursor-pointer items-center justify-between
+                px-4 py-2 text-left text-sm transition-colors duration-150
                 ${
                   currentLocale === option.code
                     ? 'bg-moss/10 font-semibold text-moss'

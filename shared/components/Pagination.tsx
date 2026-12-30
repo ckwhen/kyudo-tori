@@ -2,8 +2,16 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { constants } from '@/shared/utils';
+import { tw } from '@/shared/utils/tw';
 
 const { MAX_VISIBLE_PAGES } = constants;
+
+const baseBtnClass = tw`
+  flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border text-sm font-medium
+  transition-all duration-200 select-none active:scale-95
+  disabled:cursor-not-allowed disabled:opacity-30 disabled:active:scale-100
+`;
+const idleBtnClass = tw`border-ink/10 bg-white text-ink/70 hover:border-moss/40 hover:text-moss`;
 
 type Props = {
   offset: number;
@@ -17,11 +25,6 @@ export default function Pagination({ offset, limit, count, onChange, isDisabled 
   const totalPages = Math.ceil(count / limit);
   const currentPage = Math.floor(offset / limit) + 1;
   const isPaginationDisabled = isDisabled || totalPages === 0;
-  const baseBtnClass = `
-    h-10 w-10 flex items-center justify-center rounded-full text-sm font-medium
-    transition-all duration-200 cursor-pointer select-none active:scale-95
-    disabled:opacity-30 disabled:cursor-not-allowed disabled:active:scale-100
-  `;
 
   const getVisiblePages = () => {
     const pages: number[] = [];
@@ -49,7 +52,7 @@ export default function Pagination({ offset, limit, count, onChange, isDisabled 
         type="button"
         disabled={isPaginationDisabled || currentPage === 1}
         onClick={() => handleChange(currentPage - 1)}
-        className={`${baseBtnClass} border border-ink/10 bg-white text-ink/70 hover:border-moss/40 hover:text-moss`}
+        className={`${baseBtnClass} ${idleBtnClass}`}
         aria-label="上一頁"
       >
         <ChevronLeft className="h-4 w-4" />
@@ -66,11 +69,7 @@ export default function Pagination({ offset, limit, count, onChange, isDisabled 
             onClick={() => handleChange(page)}
             className={`
               ${baseBtnClass} font-mono
-              ${
-                isCurrent
-                  ? 'border border-moss bg-moss text-canvas shadow-xs'
-                  : 'border border-ink/10 bg-white text-ink/70 hover:border-moss/40 hover:text-moss'
-              }
+              ${isCurrent ? 'border-moss bg-moss text-canvas shadow-xs' : idleBtnClass}
             `}
           >
             {page}
@@ -82,7 +81,7 @@ export default function Pagination({ offset, limit, count, onChange, isDisabled 
         type="button"
         disabled={isPaginationDisabled || currentPage === totalPages}
         onClick={() => handleChange(currentPage + 1)}
-        className={`${baseBtnClass} border border-ink/10 bg-white text-ink/70 hover:border-moss/40 hover:text-moss`}
+        className={`${baseBtnClass} ${idleBtnClass}`}
         aria-label="下一頁"
       >
         <ChevronRight className="h-4 w-4" />

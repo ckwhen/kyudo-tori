@@ -6,6 +6,7 @@ import {
   JST_TIMEZONE,
   DEFAULT_DATE_TEXT,
 } from '@/shared/utils/date';
+import { tw } from '@/shared/utils/tw';
 import { buildCalendarEvent, buildGoogleCalendarUrl, canAddToCalendar } from './calendar';
 import type { ShinsaData, ShinsaTime } from './types';
 
@@ -17,6 +18,7 @@ const infoStageStyleMap = {
   outline: 'border-dashed border-ink/30 text-ink/70',
   youkou_published: 'border-moss/40 bg-moss/5 text-moss',
 };
+const fieldLabelClass = tw`text-sm font-bold tracking-wider text-ink/40`;
 
 type Props = {
   data: ShinsaData;
@@ -64,7 +66,7 @@ export default function ShinsaCard({ data }: Props) {
             className={`
               flex items-center justify-center border
               border-ink/10 px-1 py-1 text-center font-mono
-              text-xs leading-none font-bold tracking-wide text-ink/80
+              text-xs leading-none font-bold tracking-wide
             `}
           >
             {tParams(`ranks.${rank.code}`)}
@@ -130,14 +132,14 @@ export default function ShinsaCard({ data }: Props) {
                 {tParams(`prefectures.${federation.prefecture?.code}`) ||
                   tCard('unknown_prefecture')}
               </span>
-              <span className="mx-2 text-ink">|</span>
+              <span className="mx-2">|</span>
               <span className="truncate">{tCard(`federations.${federation.code}`)}</span>
             </>
           ) : (
             <span>{tCard('unknown_federation')}</span>
           )}
         </div>
-        <h4 className="mb-2 line-clamp-2 min-h-14 font-serif text-base leading-snug font-bold text-ink transition-colors group-hover:text-moss md:text-lg">
+        <h4 className="mb-2 line-clamp-2 min-h-14 font-serif text-base leading-snug font-bold transition-colors group-hover:text-moss md:text-lg">
           {name}
         </h4>
         <div className="mb-3">
@@ -150,15 +152,11 @@ export default function ShinsaCard({ data }: Props) {
         <div className="space-y-4 border-t border-ink/5 pt-5 text-xs text-ink/80 md:text-sm">
           {ranks && ranks.length > 0 && renderRankGrid()}
           <div className="flex flex-col gap-0.5">
-            <span className="text-sm font-bold tracking-wider text-ink/40">
-              {tCard('start_date')}
-            </span>
+            <span className={fieldLabelClass}>{tCard('start_date')}</span>
             <span className="font-medium text-ink/90">{formatStartAt}</span>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="text-sm font-bold tracking-wider text-ink/40">
-              {tCard('location_name')}
-            </span>
+            <span className={fieldLabelClass}>{tCard('location_name')}</span>
             <div className="min-w-0 flex-1">{renderLocationMap(kyudojo, location)}</div>
           </div>
           {note && note.trim() !== '' && (

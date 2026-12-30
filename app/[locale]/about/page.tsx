@@ -1,6 +1,9 @@
 import { ReactNode } from 'react';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
+import { tw } from '@/shared/utils/tw';
 import { type PageLocaleParams } from '@/shared/utils/types';
+
+const sectionTitleClass = tw`border-b pb-2 text-xl font-semibold text-neutral-900`;
 
 export default async function AboutPage({ params }: PageLocaleParams) {
   const resolvedParams = await params;
@@ -21,17 +24,13 @@ export default async function AboutPage({ params }: PageLocaleParams) {
 
       <div className="mt-8 space-y-12 leading-7 text-neutral-600">
         <section className="space-y-4">
-          <h2 className="border-b pb-2 text-xl font-semibold text-neutral-900">
-            {tAbout('why_title')}
-          </h2>
+          <h2 className={sectionTitleClass}>{tAbout('why_title')}</h2>
           <p>{tAbout('why_paragraph1')}</p>
           <p>{tAbout('why_paragraph2')}</p>
         </section>
 
         <section className="space-y-4">
-          <h2 className="border-b pb-2 text-xl font-semibold text-neutral-900">
-            {tAbout('tech_title')}
-          </h2>
+          <h2 className={sectionTitleClass}>{tAbout('tech_title')}</h2>
           <p>{tAbout.rich('tech_paragraph1', { bold: renderStrongText })}</p>
           <p>{tAbout.rich('tech_paragraph2', { bold: renderStrongText })}</p>
         </section>

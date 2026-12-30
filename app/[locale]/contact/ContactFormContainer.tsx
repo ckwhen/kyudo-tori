@@ -7,6 +7,13 @@ import { useAppToast } from '@/shared/hooks';
 import { type ActionResponse } from '@/shared/utils/types';
 import { ERROR_CODES } from '@/shared/utils/error-handler';
 import { NOTIFICATION_CODES } from '@/shared/utils/constants';
+import { tw } from '@/shared/utils/tw';
+
+const labelClass = tw`mb-1.5 block font-bold text-moss opacity-90`;
+const inputClass = tw`
+  w-full rounded-md border border-zinc-200 bg-canvas/50 px-3 py-2
+  transition-colors focus:border-moss focus:outline-none disabled:opacity-50
+`;
 
 export default function ContactFormContainer() {
   const locale = useLocale();
@@ -45,46 +52,40 @@ export default function ContactFormContainer() {
   const renderForm = () => (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label className="mb-1.5 block font-bold text-moss opacity-90">
-          {tContact('label_name')}
-        </label>
+        <label className={labelClass}>{tContact('label_name')}</label>
         <input
           type="text"
           required
           disabled={isFormSubmitting}
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          className="w-full rounded-md border border-zinc-200 bg-canvas/50 px-3 py-2 text-sm text-ink transition-colors focus:border-moss focus:outline-none disabled:opacity-50"
+          className={inputClass}
           placeholder={tContact('placeholder_name')}
         />
       </div>
 
       <div>
-        <label className="mb-1.5 block font-bold text-moss opacity-90">
-          {tContact('label_email')}
-        </label>
+        <label className={labelClass}>{tContact('label_email')}</label>
         <input
           type="email"
           required
           disabled={isFormSubmitting}
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          className="w-full rounded-md border border-zinc-200 bg-canvas/50 px-3 py-2 text-sm text-ink transition-colors focus:border-moss focus:outline-none disabled:opacity-50"
+          className={inputClass}
           placeholder={tContact('placeholder_email')}
         />
       </div>
 
       <div>
-        <label className="mb-1.5 block font-bold text-moss opacity-90">
-          {tContact('label_message')}
-        </label>
+        <label className={labelClass}>{tContact('label_message')}</label>
         <textarea
           required
           rows={4}
           disabled={isFormSubmitting}
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full resize-none rounded-md border border-zinc-200 bg-canvas/50 px-3 py-2 text-sm text-ink transition-colors focus:border-moss focus:outline-none disabled:opacity-50"
+          className={`resize-none ${inputClass}`}
           placeholder={tContact('placeholder_message')}
         />
       </div>
@@ -92,7 +93,7 @@ export default function ContactFormContainer() {
       <button
         type="submit"
         disabled={isFormSubmitting}
-        className="flex w-full items-center justify-center gap-2 rounded-md bg-moss py-2.5 text-sm font-semibold text-canvas shadow-sm transition-all hover:bg-[#2e3d2d] active:scale-[0.98] disabled:bg-zinc-200 disabled:text-zinc-400"
+        className="flex w-full items-center justify-center gap-2 rounded-md bg-moss py-2.5 font-semibold text-canvas shadow-sm transition-all hover:bg-[#2e3d2d] active:scale-[0.98] disabled:bg-zinc-200 disabled:text-zinc-400"
       >
         {isFormSubmitting ? (
           <>
@@ -110,10 +111,10 @@ export default function ContactFormContainer() {
   );
 
   return (
-    <div className="flex min-h-[85vh] flex-col items-center justify-center px-4 py-12 text-sm text-ink">
+    <div className="flex min-h-[85vh] flex-col items-center justify-center px-4 py-12 text-sm">
       <div className="w-full max-w-md rounded-sm border border-zinc-200 bg-white p-8 shadow-md">
         <div className="mb-6 gap-3">
-          <h1 className="text-lg font-bold text-ink">{tContact('title')}</h1>
+          <h1 className="text-lg font-bold">{tContact('title')}</h1>
           <p className="mt-0.5 text-zinc-500">{tContact('subtitle')}</p>
         </div>
         {renderForm()}

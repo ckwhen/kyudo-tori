@@ -13,7 +13,7 @@ export default function Header() {
             Kyudo Tori
           </Link>
         </h1>
-        <p className="font-sans text-[11px] leading-none font-medium tracking-wider opacity-70 md:text-xs">
+        <p className="text-[11px] leading-none font-medium tracking-wider opacity-70 md:text-xs">
           {t('subtitle')}
         </p>
       </div>

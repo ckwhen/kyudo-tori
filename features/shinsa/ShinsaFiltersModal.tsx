@@ -5,6 +5,9 @@ import { SlidersHorizontal, X, Check } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { types } from '@/shared/utils';
 import { FilterButton } from '@/shared/components';
+import { tw } from '@/shared/utils/tw';
+
+const sectionTitleClass = tw`font-serif font-bold tracking-wider text-ink/60`;
 
 export interface FilterState {
   prefectures: string[];
@@ -66,9 +69,7 @@ export default function ShinsaFiltersModal({
   const renderRegionsBlock = (regionOptions: types.RegionOption[]) => {
     return (
       <div className="space-y-4">
-        <h4 className="mb-3 font-serif font-bold tracking-wider text-ink/60">
-          {tModal('title_region')}
-        </h4>
+        <h4 className={`mb-3 ${sectionTitleClass}`}>{tModal('title_region')}</h4>
         <div className="mb-0 grid grid-cols-3 gap-2">
           {regionOptions.map((region) => {
             const regVal = region.value;
@@ -84,13 +85,13 @@ export default function ShinsaFiltersModal({
                 onClick={() => setClickedRegion(regVal)}
                 className={`
                   cursor-pointer rounded-xl px-3 py-2
-                  font-medium whitespace-nowrap transition-all
-                  ${isActive ? 'bg-moss font-bold text-canvas' : 'bg-ink/5 text-ink/70'}
+                  whitespace-nowrap transition-all
+                  ${isActive ? 'bg-moss font-bold text-canvas' : 'bg-ink/5 font-medium text-ink/70'}
                 `}
               >
                 <span>{region.label}</span>
                 {selectedCount > 0 && (
-                  <span className="py-0.2 ml-1 rounded-full bg-moss px-1.5 text-[10px] text-canvas">
+                  <span className="ml-1 rounded-full bg-moss px-1.5 text-[10px] text-canvas">
                     {selectedCount}
                   </span>
                 )}
@@ -98,9 +99,7 @@ export default function ShinsaFiltersModal({
             );
           })}
         </div>
-        <h4 className="my-3 font-serif font-bold tracking-wider text-ink/60">
-          {tModal('title_prefecture')}
-        </h4>
+        <h4 className={`my-3 ${sectionTitleClass}`}>{tModal('title_prefecture')}</h4>
         {currentActiveRegionData && (
           <div className="my-2 flex shrink-0 justify-end">
             {(() => {
@@ -152,7 +151,7 @@ export default function ShinsaFiltersModal({
           </div>
         )}
         {currentActiveRegionData && (
-          <div className="animate-in fade-in grid min-h-33 grid-cols-3 content-start gap-2 duration-200">
+          <div className="grid min-h-33 grid-cols-3 content-start gap-2">
             {currentActiveRegionData.prefectures.map((pref) => {
               const valStr = String(pref.value);
               const isSelected = tempFilters.prefectures.includes(valStr);
@@ -204,7 +203,7 @@ export default function ShinsaFiltersModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 text-sm">
       <div
-        className="animate-in fade-in absolute inset-0 bg-ink/40 backdrop-blur-xs transition-opacity duration-300"
+        className="absolute inset-0 bg-ink/40 backdrop-blur-xs"
         onClick={() => {
           resetFilter();
           onClose();
@@ -212,10 +211,10 @@ export default function ShinsaFiltersModal({
       />
       <div
         className={`
-        animate-in fade-in zoom-in-95 relative z-10 flex max-h-[85vh] w-full max-w-lg transform
-        flex-col overflow-hidden rounded-sm border
-        border-ink/10 bg-canvas text-ink shadow-2xl transition-all duration-200
-      `}
+          relative z-10 flex max-h-[85vh] w-full max-w-lg
+          flex-col overflow-hidden rounded-sm border
+          border-ink/10 bg-canvas shadow-2xl
+        `}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-ink/10 px-6 pt-6 pb-3">
           <h3 className="flex items-center gap-2 font-serif text-lg font-bold">
@@ -237,17 +236,13 @@ export default function ShinsaFiltersModal({
         <div className="flex-1 space-y-6 overflow-y-auto p-6">
           {renderRegionsBlock(regionOptions)}
           <div>
-            <h4 className="mb-3 font-serif font-bold tracking-wider text-ink/60">
-              {tModal('review_rank')}
-            </h4>
+            <h4 className={`mb-3 ${sectionTitleClass}`}>{tModal('review_rank')}</h4>
             <div className="grid grid-cols-4 gap-2">
               {rankOptions.map((rank) => renderRankOption(rank))}
             </div>
           </div>
           <div>
-            <h4 className="mb-3 font-serif font-bold tracking-wider text-ink/60">
-              {tModal('holding_month')}
-            </h4>
+            <h4 className={`mb-3 ${sectionTitleClass}`}>{tModal('holding_month')}</h4>
             <div className="grid grid-cols-4 gap-2">
               {monthOptions.map((month) => renderMonthOption(month))}
             </div>
@@ -267,7 +262,7 @@ export default function ShinsaFiltersModal({
               onApply(tempFilters);
               onClose();
             }}
-            className="transform cursor-pointer rounded-md bg-moss px-7 py-2 font-bold tracking-wider text-canvas shadow-xs transition-colors hover:bg-ink active:scale-[0.97]"
+            className="cursor-pointer rounded-md bg-moss px-7 py-2 font-bold tracking-wider text-canvas shadow-xs transition-colors hover:bg-ink active:scale-[0.97]"
           >
             {tModal('confirm')}
           </button>
