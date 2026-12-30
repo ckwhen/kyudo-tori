@@ -42,6 +42,7 @@ export async function POST(
     });
 
     if (error) {
+      console.error(`Resend 寄信失敗：${error.name} - ${error.message}`);
       return NextResponse.json({
         errorCode: ERROR_CODES.CONTACT_FAILED
       }, { status: 400 });
