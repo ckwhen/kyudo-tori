@@ -117,7 +117,7 @@ export default function Footer({ latestSyncAt }: Props) {
 
       </div>
       <div className="max-w-6xl mx-auto px-6 mt-10 pt-6 border-t border-canvas/5 text-center text-xs opacity-40 font-mono tracking-wide">
-        &copy; 2026 Wen Chih-Kai (Kyudo Tori). All rights reserved.
+        &copy; 2026 Wen Chih-Kai (Kyudo Tori)
       </div>
     </footer>
   );

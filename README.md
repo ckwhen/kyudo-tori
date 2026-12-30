@@ -1,54 +1,113 @@
-# KYUDO TORI
+# Kyudo Tori
 
-> Kyudo Tori  
-> 建構一個簡潔且易於使用的查詢介面，讓弓道學習者能快速檢索日本各地的審查資訊
+日本弓道審查資訊的查詢網站。把各地弓道連盟分散的審查公告整理成一致的格式，方便依地區、段位和月份查詢。
 
----
+**網站：https://kyudo-tori.vercel.app**（繁體中文、日文、英文）
 
-## 專案相關連結
+> 本站是個人專案，不是弓道連盟的官方網站。日期、段位和報名方式請以各連盟的官方公告為準。
 
-- [shinsa-tori](https://github.com/ckwhen/shinsa-tori)：提供審查資料模組
+## 功能
 
-## 專案展示
+- 分成「即將舉辦」與「歷史資料」瀏覽
+- 依都道府縣、段位、月份篩選，篩選結果可以用網址分享
+- 標示資訊完整度：「僅概要資訊」或「要項已發布」
+- 加入行事曆：Google 日曆或 `.ics` 檔
+- 連到 Google 地圖查看會場
+- 支援電腦、平板與手機
 
-桌機 | 平板 | 手機
-:--:|:--:|:--:
-![Desktop](./public/col-3.jpg) | ![Tablet](./public/col-2.jpg) | ![Mobile](./public/col-1.jpg)
+## 收錄範圍
 
-## 開發目標
+目前收錄 10 個都道府縣（2026 年 12 月）：
 
-Kyudo Tori 專案旨在提供：
-- 簡潔、直覺的使用者介面
-- 快速搜尋與篩選審查資訊
-- 清晰的結果呈現（時間、地點、主辦單位、審查段位）
-- 可於電腦與手機裝置上使用（RWD）
+北海道（札幌）、千葉、東京（第一、第二地區）、神奈川、石川、愛知、大阪、高知、福岡、鹿兒島
 
----
+## 資料來源與更新方式
 
-## 技術規劃
+資料來自各地弓道連盟公開的網頁與 PDF，由 [shinsa-tori](https://github.com/ckwhen/shinsa-tori) 擷取並整理後存入 PostgreSQL。
 
-| 項目         | 技術                           |
-|--------------|--------------------------------|
-| Frameworks | React |
-| UI | Tailwind CSS |
-| 狀態管理     | React Context / Zustand（視需要 |
-| Routing      | Next.js Router |
-| 建構工具     | Next.js |
-| 型別, Coding Style 管理     | TypeScript / ESLint |
+- **更新頻率**：手動更新，沒有固定週期。最後校對日期顯示在網站頁尾。
+- **缺少的資訊**：來源沒有寫的日期、地點或段位會留空，不自行推測。
+- **資訊階段**：多數資料來自年度行程表，只有概要。要項發布後，資料可能會再更新。
 
----
+發現資料有誤，請透過網站的[聯絡頁](https://kyudo-tori.vercel.app/zh-tw/contact)告知。
 
-## 頁面架構
+## 技術棧
 
-1. **首頁（Landing Page）**
-   - 地區選擇（下拉選單或分區按鈕）
-   - 關鍵字搜尋（主辦單位 / 地點）
-   - 日期篩選（年、月）
-   - 查詢結果列表（可展開細節）
+| 項目 | 使用技術 |
+|---|---|
+| 網站 | Next.js 16、React 19、TypeScript |
+| 樣式 | Tailwind CSS 4 |
+| 多語系 | next-intl |
+| 資料庫 | PostgreSQL、Drizzle ORM |
+| 寄信 | Resend |
+| 部署 | Vercel、Neon |
 
----
+## 本機開發
 
-## 未來發展
-- 支援多語系（i18n）
-- 搜尋結果可下載為 CSV / PDF
-- 支援審查公告訂閱 / 通知
+需要 Node.js 20.9 以上、pnpm 10 和 Docker。
+
+1. 下載並安裝套件
+
+   ```bash
+   git clone https://github.com/ckwhen/kyudo-tori.git
+   cd kyudo-tori
+   pnpm install
+   ```
+
+2. 啟動本機資料庫
+
+   ```bash
+   docker run -d --name kyudo-tori-dev \
+     -e POSTGRES_PASSWORD=postgres \
+     -e POSTGRES_DB=kyudo_tori \
+     -p 5433:5432 postgres:16
+   ```
+
+3. 在專案根目錄建立 `.env.local`
+
+   ```dotenv
+   DATABASE_URL=postgresql://postgres:postgres@localhost:5433/kyudo_tori
+   NEXT_PUBLIC_SITE_URL=http://localhost:3000
+   RESEND_API_KEY=re_placeholder
+   CONTACT_EMAIL_ADDRESS=you@example.com
+   ```
+
+4. 建立資料表
+
+   ```bash
+   DRIZZLE_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/kyudo_tori pnpm drizzle-kit push
+   ```
+
+   這個指令會直接修改資料庫結構，請只對本機資料庫執行。
+
+5. 啟動網站
+
+   ```bash
+   pnpm dev
+   ```
+
+   開啟 http://localhost:3000。新資料庫沒有審查資料，所以列表會是空的；資料需要由 [shinsa-tori](https://github.com/ckwhen/shinsa-tori) 匯入。
+
+### 環境變數
+
+| 名稱 | 用途 | 必填 |
+|---|---|---|
+| `DATABASE_URL` | 網站讀取的 PostgreSQL 連線字串 | 是 |
+| `NEXT_PUBLIC_SITE_URL` | 網站網址，結尾不加 `/`，必須與實際網址相同 | 是 |
+| `RESEND_API_KEY` | 聯絡表單寄信金鑰；沒有設定會建置失敗 | 是 |
+| `CONTACT_EMAIL_ADDRESS` | 聯絡表單的收件信箱 | 使用表單時 |
+| `NEXT_PUBLIC_KOFI_URL` | 贊助連結；沒有設定就不顯示按鈕 | 否 |
+| `DRIZZLE_DATABASE_URL` | 只供 `drizzle-kit` 使用 | 建立資料表時 |
+| `ALLOWED_DEV_ORIGINS` | 允許連到開發伺服器的其他來源，以逗號分隔 | 否 |
+
+### 常用指令
+
+| 指令 | 用途 |
+|---|---|
+| `pnpm dev` | 啟動開發伺服器 |
+| `pnpm lint` | 檢查程式碼 |
+| `pnpm build` | 正式建置（需要能連上資料庫） |
+
+## 授權
+
+程式碼以 [Apache License 2.0](./LICENSE) 授權。審查資訊的權利屬於各發布單位。
