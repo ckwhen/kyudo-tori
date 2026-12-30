@@ -44,13 +44,14 @@
 
 ## 本機開發
 
-需要 Node.js 20.9 以上、pnpm 10 和 Docker。
+需要 Node.js 22、pnpm 10 和 Docker。
 
 1. 下載並安裝套件
 
    ```bash
    git clone https://github.com/ckwhen/kyudo-tori.git
    cd kyudo-tori
+   nvm use
    pnpm install
    ```
 
@@ -106,6 +107,7 @@
 |---|---|
 | `pnpm dev` | 啟動開發伺服器 |
 | `pnpm lint` | 檢查程式碼 |
+| `pnpm format` | 排版 `.tsx` 並排序 Tailwind class |
 | `pnpm build` | 正式建置（需要能連上資料庫） |
 
 ## 授權

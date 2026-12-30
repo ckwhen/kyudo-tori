@@ -6,14 +6,14 @@ export default function Header() {
   const t = useTranslations('landing_page');
 
   return (
-    <header className="bg-moss text-canvas h-22.5 px-6 md:px-12 flex items-center shadow-xs sticky top-0 z-50">
-      <div className="max-w-6xl w-full mx-auto flex flex-col justify-center text-left gap-1.5">
-        <h1 className="font-serif font-bold text-xl md:text-2xl tracking-widest leading-none">
-          <Link href="/" className="hover:opacity-90 transition-opacity">
+    <header className="sticky top-0 z-50 flex h-22.5 items-center bg-moss px-6 text-canvas shadow-xs md:px-12">
+      <div className="mx-auto flex w-full max-w-6xl flex-col justify-center gap-1.5 text-left">
+        <h1 className="font-serif text-xl leading-none font-bold tracking-widest md:text-2xl">
+          <Link href="/" className="transition-opacity hover:opacity-90">
             Kyudo Tori
           </Link>
         </h1>
-        <p className="opacity-70 text-[11px] md:text-xs tracking-wider font-sans font-medium leading-none">
+        <p className="text-[11px] leading-none font-medium tracking-wider text-canvas-muted md:text-xs">
           {t('subtitle')}
         </p>
       </div>

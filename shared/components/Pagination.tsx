@@ -2,8 +2,16 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { constants } from '@/shared/utils';
+import { tw } from '@/shared/utils/tw';
 
 const { MAX_VISIBLE_PAGES } = constants;
+
+const baseBtnClass = tw`
+  flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border text-sm font-medium
+  transition-all duration-200 select-none active:scale-95
+  disabled:cursor-not-allowed disabled:opacity-30 disabled:active:scale-100
+`;
+const idleBtnClass = tw`border-ink/10 bg-surface text-content hover:border-moss/40 hover:text-moss`;
 
 type Props = {
   offset: number;
@@ -13,21 +21,10 @@ type Props = {
   isDisabled?: boolean;
 };
 
-export default function Pagination({
-  offset,
-  limit,
-  count,
-  onChange,
-  isDisabled,
-}: Props) {
+export default function Pagination({ offset, limit, count, onChange, isDisabled }: Props) {
   const totalPages = Math.ceil(count / limit);
   const currentPage = Math.floor(offset / limit) + 1;
   const isPaginationDisabled = isDisabled || totalPages === 0;
-  const baseBtnClass = `
-    h-10 w-10 flex items-center justify-center rounded-full text-sm font-medium
-    transition-all duration-200 cursor-pointer select-none active:scale-95
-    disabled:opacity-30 disabled:cursor-not-allowed disabled:active:scale-100
-  `;
 
   const getVisiblePages = () => {
     const pages: number[] = [];
@@ -50,15 +47,15 @@ export default function Pagination({
   };
 
   return (
-    <div className="flex justify-center gap-2 my-8 [content-visibility:auto]">
+    <div className="my-8 flex justify-center gap-2 [content-visibility:auto]">
       <button
         type="button"
         disabled={isPaginationDisabled || currentPage === 1}
         onClick={() => handleChange(currentPage - 1)}
-        className={`${baseBtnClass} bg-white border border-ink/10 text-ink/70 hover:border-moss/40 hover:text-moss`}
+        className={`${baseBtnClass} ${idleBtnClass}`}
         aria-label="上一頁"
       >
-        <ChevronLeft className="w-4 h-4" />
+        <ChevronLeft className="h-4 w-4" />
       </button>
 
       {getVisiblePages().map((page) => {
@@ -72,10 +69,7 @@ export default function Pagination({
             onClick={() => handleChange(page)}
             className={`
               ${baseBtnClass} font-mono
-              ${isCurrent 
-                ? 'bg-moss text-canvas border border-moss shadow-xs' 
-                : 'bg-white border border-ink/10 text-ink/70 hover:border-moss/40 hover:text-moss'
-              }
+              ${isCurrent ? 'border-moss bg-moss text-canvas shadow-xs' : idleBtnClass}
             `}
           >
             {page}
@@ -87,10 +81,10 @@ export default function Pagination({
         type="button"
         disabled={isPaginationDisabled || currentPage === totalPages}
         onClick={() => handleChange(currentPage + 1)}
-        className={`${baseBtnClass} bg-white border border-ink/10 text-ink/70 hover:border-moss/40 hover:text-moss`}
+        className={`${baseBtnClass} ${idleBtnClass}`}
         aria-label="下一頁"
       >
-        <ChevronRight className="w-4 h-4" />
+        <ChevronRight className="h-4 w-4" />
       </button>
     </div>
   );
