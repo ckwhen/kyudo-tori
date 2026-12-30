@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @theme {
+  /* 關掉 Tailwind 內建色，只能使用以下顏色 */
+  --color-*: initial;
+
   /* 基本色：深淺用透明度調整，例如 border-ink/10 */
   --color-canvas: #F4F4F0;
   --color-surface: #FFFFFF;
