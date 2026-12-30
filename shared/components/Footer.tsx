@@ -97,18 +97,21 @@ export default function Footer({ latestSyncAt }: Props) {
                 <span>{tFooter('link_contact')}</span>
               </Link>
             </li>
-            <li>
-              <a
-                href={process.env.NEXT_PUBLIC_KOFI_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={tFooter('coke_title')}
-                className="flex items-center justify-center w-fit px-3 py-2 border gap-2 rounded-sm bg-moss border-gold/30 font-semibold text-canvas shadow-sm transition-all hover:bg-[#2e3d2d] hover:border-gold hover:scale-[1.02] active:scale-[0.98]"
-              >
-                <CupSoda className="w-5 h-5" />
-                <span>Buy me an Original Coke</span>
-              </a>
-            </li>
+            {/* 沒有設定網址就不顯示贊助按鈕 */}
+            {process.env.NEXT_PUBLIC_KOFI_URL && (
+              <li>
+                <a
+                  href={process.env.NEXT_PUBLIC_KOFI_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={tFooter('coke_title')}
+                  className="flex items-center justify-center w-fit px-3 py-2 border gap-2 rounded-sm bg-moss border-gold/30 font-semibold text-canvas shadow-sm transition-all hover:bg-[#2e3d2d] hover:border-gold hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <CupSoda className="w-5 h-5" />
+                  <span>Buy me an Original Coke</span>
+                </a>
+              </li>
+            )}
           </ul>
         </div>
 
