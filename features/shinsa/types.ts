@@ -46,7 +46,10 @@ export type RankResponse = {
   type: string;
 }
 
+export type ShinsaTime = 'upcoming' | 'history';
+
 export type ShinsaRequest = Pager & {
+  time: ShinsaTime,
   prefectures?: string[],
   ranks?: string[],
   months?: string[],

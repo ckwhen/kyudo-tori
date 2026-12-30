@@ -16,13 +16,27 @@ import type {
 } from '@/shared/utils/types';
 import { ERROR_CODES, type ErrorCode } from "@/shared/utils/error-handler";
 import { MONTH_KEYS } from '@/shared/utils/date';
-import type { ShinsaData } from './types';
+import type { ShinsaData, ShinsaTime } from './types';
 import ShinsaFiltersModal, { FilterState } from './ShinsaFiltersModal';
 import ShinsaCard from './ShinsaCard';
+
+const TIME_TABS: { value: ShinsaTime, activeClass: string, dotClass: string }[] = [
+  {
+    value: 'upcoming',
+    activeClass: 'aria-pressed:bg-[#E8F2EC] aria-pressed:text-[#2D6A4F] aria-pressed:border-[#2D6A4F]/30',
+    dotClass: 'bg-[#2D6A4F]',
+  },
+  {
+    value: 'history',
+    activeClass: 'aria-pressed:bg-[#F0F1F3] aria-pressed:text-[#5F676F] aria-pressed:border-[#7A828A]/40',
+    dotClass: 'bg-[#7A828A]',
+  },
+];
 
 type Props = {
   data: ShinsaData[],
   errorCode?: ErrorCode;
+  time: ShinsaTime,
   regionOptionData: RegionOptionData[],
   rankOptionData: RankOptionData[],
   pagination: {
@@ -35,6 +49,7 @@ type Props = {
 export default function ShinsaDashboard({
   data,
   errorCode,
+  time,
   regionOptionData,
   rankOptionData,
   pagination,
@@ -99,9 +114,20 @@ export default function ShinsaDashboard({
   }: FilterState) => {
     const params = new URLSearchParams();
 
+    if (time === 'history') params.set('time', time);
     if (nextPrefectures.length > 0) params.set('prefectures', nextPrefectures.join(FILTER_SEPARATOR));
     if (nextRanks.length > 0) params.set('ranks', nextRanks.join(FILTER_SEPARATOR));
     if (nextMonths.length > 0) params.set('months', nextMonths.join(FILTER_SEPARATOR));
+
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
+  // 切換分類或回第一頁時保留篩選條件，只重設頁碼
+  const goToFirstPage = (nextTime: ShinsaTime) => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    params.delete('page');
+    params.delete('time');
+    if (nextTime === 'history') params.set('time', nextTime);
 
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
   };
@@ -123,7 +149,7 @@ export default function ShinsaDashboard({
     updateUrl(nextFilters);
   };
   const handleClearAllBadges = () => {
-    router.push(pathname, { scroll: false });
+    updateUrl({ prefectures: [], ranks: [], months: [] });
   };
 
   const handleShareLink = async () => {
@@ -145,7 +171,7 @@ export default function ShinsaDashboard({
     if (!hasAnyFilter) {
       return (
         <span className="text-ink/40">
-          {tDashboard('showing_all_info')}
+          {tDashboard('no_filters')}
         </span>
       );
     }
@@ -185,6 +211,26 @@ export default function ShinsaDashboard({
     );
   };
 
+  const renderEmptyState = () => {
+    const isPageOutOfRange = pagination.count > 0;
+
+    return (
+      <div className="flex flex-col items-center gap-4 py-16 text-ink/60 text-center">
+        <p>{tDashboard(isPageOutOfRange ? 'empty.page_out_of_range' : `empty.${time}`)}</p>
+        {isPageOutOfRange && (
+          <Button onClick={() => goToFirstPage(time)}>
+            {tDashboard('empty.back_to_first_page')}
+          </Button>
+        )}
+        {!isPageOutOfRange && time === 'upcoming' && (
+          <Button onClick={() => goToFirstPage('history')}>
+            {tDashboard('empty.view_history')}
+          </Button>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className="text-sm">
       <div className={`
@@ -192,19 +238,20 @@ export default function ShinsaDashboard({
         items-center justify-between
       `}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between w-full shrink-0">
-          <div className="flex items-center gap-2 text-xs">
-            <div className="flex items-center gap-1.5 bg-[#E8F2EC] text-[#2D6A4F] border border-[#2D6A4F]/10 px-2 py-1 rounded-sm font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2D6A4F]"></span>
-              <span>{tDashboard('shinsa_status.future')}</span>
-            </div>
-            <div className="flex items-center gap-1.5 bg-[#FFF8E7] text-[#D9A013] border border-[#D9A013]/15 px-2 py-1 rounded-sm font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D9A013] animate-pulse"></span>
-              <span>{tDashboard('shinsa_status.recent')}</span>
-            </div>
-            <div className="flex items-center gap-1.5 bg-[#F0F1F3] text-[#7A828A] border border-[#7A828A]/15 px-2 py-1 rounded-sm font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7A828A]"></span>
-              <span>{tDashboard('shinsa_status.history')}</span>
-            </div>
+          <div className="flex items-center gap-2">
+            {TIME_TABS.map(({ value, activeClass, dotClass }) => (
+              <Button
+                key={value}
+                aria-pressed={value === time}
+                onClick={() => goToFirstPage(value)}
+                className={activeClass}
+              >
+                <div className="flex items-center gap-1.5">
+                  <span className={`w-1.5 h-1.5 rounded-full ${value === time ? dotClass : 'bg-ink/20'}`}></span>
+                  <span>{tDashboard(`time.${value}`)}</span>
+                </div>
+              </Button>
+            ))}
           </div>
           <div className="flex items-end gap-2">
             <Button onClick={() => setIsFilterOpen(true)}>
@@ -229,7 +276,8 @@ export default function ShinsaDashboard({
       <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-0 m-0">
         {data.map(shinsa => <ShinsaCard key={shinsa.id} data={shinsa} />)}
       </ul>
-      <Pagination
+      {data.length === 0 && !errorCode && renderEmptyState()}
+      {data.length > 0 && <Pagination
         {...pagination}
         onChange={(nextOffset) => {
           const nextPage = Math.floor(nextOffset / limit) + 1;
@@ -240,7 +288,7 @@ export default function ShinsaDashboard({
           router.push(`/?${currentParams + ''}`);
           window.scrollTo({ top: 350, behavior: 'smooth' });
         }}
-      />
+      />}
       <ShinsaFiltersModal
         key={JSON.stringify(currentFilters)}
         isOpen={isFilterOpen}

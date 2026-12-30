@@ -26,13 +26,19 @@
   },
   "shinsa_dashboard": {
     "filter": "Filters",
-    "showing_all_info": "Currently showing all shinsa information",
+    "no_filters": "No filters applied",
     "remove_condition": "Remove {condition} filter",
     "clear_all": "Clear All",
-    "shinsa_status": {
-      "future": "2+ Months Ahead",
-      "recent": "Upcoming",
+    "time": {
+      "upcoming": "Upcoming",
       "history": "History"
+    },
+    "empty": {
+      "upcoming": "No upcoming shinsas match your filters",
+      "history": "No past shinsas match your filters",
+      "page_out_of_range": "There are no shinsas on this page",
+      "view_history": "View history",
+      "back_to_first_page": "Back to first page"
     }
   },
   "shinsa_card": {

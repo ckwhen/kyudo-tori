@@ -15,6 +15,7 @@ type Props = PageLocaleParams & {
     prefectures?: string,
     ranks?: string,
     months?: string,
+    time?: string,
   }>,
 };
 
@@ -26,8 +27,11 @@ export default async function Home({ params, searchParams }: Props) {
     page,
     prefectures,
     ranks,
-    months
+    months,
+    time
   } = resolvedSearchParams;
+  // 沒有 time 或值不認得時，一律顯示即將舉辦
+  const shinsaTime = time === 'history' ? 'history' : 'upcoming';
   const tMetadata = await getTranslations('metadata');
 
   const currentPage = Math.max(1, parseInt(page || '1', 10));
@@ -39,6 +43,7 @@ export default async function Home({ params, searchParams }: Props) {
     shinsaServices.getFilteredShinsas({
       offset: computedOffset,
       limit: SHINSA_PAGE_LIMIT,
+      time: shinsaTime,
       prefectures: prefectures?.split(FILTER_SEPARATOR).filter(Boolean) || [],
       ranks: ranks?.split(FILTER_SEPARATOR).filter(Boolean) || [],
       months: months?.split(FILTER_SEPARATOR).filter(Boolean) || [],
@@ -62,6 +67,7 @@ export default async function Home({ params, searchParams }: Props) {
         <ShinsaDashboard
           data={shinsas}
           errorCode={shinsaErrorCode}
+          time={shinsaTime}
           regionOptionData={optionsGroup.regions}
           rankOptionData={optionsGroup.ranks}
           pagination={{

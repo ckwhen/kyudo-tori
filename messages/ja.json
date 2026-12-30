@@ -26,13 +26,19 @@
   },
   "shinsa_dashboard": {
     "filter": "検索条件",
-    "showing_all_info": "現在、すべての審査情報を表示中",
+    "no_filters": "検索条件は設定されていません",
     "remove_condition": "条件「{condition}」を削除",
     "clear_all": "すべてクリア",
-    "shinsa_status": {
-      "future": "2ヶ月以上先",
-      "recent": "近日開催",
+    "time": {
+      "upcoming": "開催予定",
       "history": "実施済み"
+    },
+    "empty": {
+      "upcoming": "条件に合う開催予定の審査はありません",
+      "history": "条件に合う実施済みの審査はありません",
+      "page_out_of_range": "このページには審査情報がありません",
+      "view_history": "実施済みの審査を見る",
+      "back_to_first_page": "最初のページに戻る"
     }
   },
   "shinsa_card": {
