@@ -52,10 +52,10 @@ export default function LocaleSwitcher() {
         disabled={isPending}
         onClick={() => setIsOpen(!isOpen)}
         className={`
-          inline-flex min-w-38 cursor-pointer items-center gap-2 rounded-md border border-canvas/20 bg-white/10 py-1.5
+          inline-flex min-w-38 cursor-pointer items-center gap-2 rounded-md border border-canvas/20 bg-canvas/10 py-1.5
           pr-2 pl-3
-          text-sm font-medium text-canvas/90 transition-all
-          duration-200 hover:bg-white/20 hover:text-canvas disabled:opacity-50
+          text-sm font-medium text-canvas transition-all
+          duration-200 hover:bg-canvas/20 disabled:opacity-50
         `}
       >
         <span className="shrink-0">
@@ -77,8 +77,8 @@ export default function LocaleSwitcher() {
         <div
           className={`
             absolute right-0 z-50 mt-2 min-w-50
-            rounded-md bg-white py-1 shadow-lg
-            ring-1 ring-black/5 focus:outline-none
+            rounded-md bg-surface py-1 shadow-lg
+            ring-1 ring-ink/5 focus:outline-none
           `}
         >
           {langOptions.map((option) => (
@@ -92,7 +92,7 @@ export default function LocaleSwitcher() {
                 ${
                   currentLocale === option.code
                     ? 'bg-moss/10 font-semibold text-moss'
-                    : 'text-gray-700 hover:bg-gray-100'
+                    : 'text-content hover:bg-ink/5'
                 }
               `}
             >

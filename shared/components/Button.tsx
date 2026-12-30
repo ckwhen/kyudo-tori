@@ -10,7 +10,7 @@ export default function Button({ children, className = '', type = 'button', ...p
       type={type}
       className={`
         min-h-9 cursor-pointer rounded-sm
-        border border-ink/10 bg-white px-3 text-sm font-medium text-ink/80
+        border border-ink/10 bg-surface px-3 text-sm font-medium text-content
         shadow-2xs transition-all duration-200 select-none
         hover:border-moss/40 hover:text-moss
         active:scale-95

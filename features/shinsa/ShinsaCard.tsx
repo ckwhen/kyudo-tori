@@ -11,14 +11,14 @@ import { buildCalendarEvent, buildGoogleCalendarUrl, canAddToCalendar } from './
 import type { ShinsaData, ShinsaTime } from './types';
 
 const timeColorMap: Record<ShinsaTime, string> = {
-  upcoming: 'text-[#2D6A4F]/30',
-  history: 'text-[#7A828A]/20',
+  upcoming: 'text-pine/30',
+  history: 'text-ink/12',
 };
 const infoStageStyleMap = {
-  outline: 'border-dashed border-ink/30 text-ink/70',
+  outline: 'border-dashed border-ink/30 text-muted',
   youkou_published: 'border-moss/40 bg-moss/5 text-moss',
 };
-const fieldLabelClass = tw`text-sm font-bold tracking-wider text-ink/40`;
+const fieldLabelClass = tw`text-sm font-bold tracking-wider text-muted`;
 
 type Props = {
   data: ShinsaData;
@@ -101,7 +101,7 @@ export default function ShinsaCard({ data }: Props) {
     }
 
     return (
-      <span className="block truncate font-medium text-ink/90" title={displayName}>
+      <span className="block truncate font-medium text-ink" title={displayName}>
         {displayName}
       </span>
     );
@@ -112,7 +112,7 @@ export default function ShinsaCard({ data }: Props) {
       className={`
         group relative flex flex-col justify-between
         overflow-hidden rounded-md border border-ink/10
-        bg-white p-6 text-sm shadow-xs transition-all
+        bg-surface p-6 text-sm shadow-xs transition-all
         duration-300 hover:border-moss/40 hover:shadow-md
       `}
     >
@@ -149,11 +149,11 @@ export default function ShinsaCard({ data }: Props) {
             {tCard(`info_stage.${infoStageKey}`)}
           </span>
         </div>
-        <div className="space-y-4 border-t border-ink/5 pt-5 text-xs text-ink/80 md:text-sm">
+        <div className="space-y-4 border-t border-ink/5 pt-5 text-xs text-content md:text-sm">
           {ranks && ranks.length > 0 && renderRankGrid()}
           <div className="flex flex-col gap-0.5">
             <span className={fieldLabelClass}>{tCard('start_date')}</span>
-            <span className="font-medium text-ink/90">{formatStartAt}</span>
+            <span className="font-medium text-ink">{formatStartAt}</span>
           </div>
           <div className="flex flex-col gap-0.5">
             <span className={fieldLabelClass}>{tCard('location_name')}</span>
@@ -164,7 +164,7 @@ export default function ShinsaCard({ data }: Props) {
               <div
                 className={`
                 rounded-sm border border-ink/5 bg-canvas/60 p-3
-                font-mono text-xs leading-relaxed tracking-wide text-ink/70
+                font-mono text-xs leading-relaxed tracking-wide text-muted
               `}
               >
                 {note}
@@ -175,7 +175,7 @@ export default function ShinsaCard({ data }: Props) {
       </div>
       {calendarEvent && (
         <div className="relative z-10 mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink/5 pt-4 text-xs">
-          <span className="inline-flex items-center gap-1 text-ink/60">
+          <span className="inline-flex items-center gap-1 text-muted">
             <CalendarPlus className="h-4 w-4 shrink-0" />
             {tCard('calendar.add')}
           </span>

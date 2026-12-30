@@ -1,10 +1,19 @@
 @import "tailwindcss";
 
 @theme {
+  /* 基本色：深淺用透明度調整，例如 border-ink/10 */
   --color-canvas: #F4F4F0;
+  --color-surface: #FFFFFF;
   --color-ink: #2A363B;
   --color-moss: #3A4D39;
+  --color-pine: #2D6A4F;
   --color-gold: #E6AD12;
+
+  /* 文字：主要資料用 text-ink，其餘依用途選擇 */
+  --text-color-content: color-mix(in srgb, var(--color-ink) 80%, transparent);
+  --text-color-muted: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  --text-color-disabled: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  --text-color-canvas-muted: color-mix(in srgb, var(--color-canvas) 70%, transparent);
 
   --font-serif: var(--font-serif), serif;
   --font-sans: var(--font-sans), sans-serif;

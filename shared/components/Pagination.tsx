@@ -11,7 +11,7 @@ const baseBtnClass = tw`
   transition-all duration-200 select-none active:scale-95
   disabled:cursor-not-allowed disabled:opacity-30 disabled:active:scale-100
 `;
-const idleBtnClass = tw`border-ink/10 bg-white text-ink/70 hover:border-moss/40 hover:text-moss`;
+const idleBtnClass = tw`border-ink/10 bg-surface text-content hover:border-moss/40 hover:text-moss`;
 
 type Props = {
   offset: number;

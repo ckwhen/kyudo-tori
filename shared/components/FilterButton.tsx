@@ -20,7 +20,7 @@ export default function FilterButton({ isSelected, children, onClick, className 
         ${
           isSelected
             ? 'border-moss bg-moss/10 font-bold text-moss shadow-2xs'
-            : 'border-ink/10 text-ink/80 hover:border-ink/30 hover:bg-ink/2'
+            : 'border-ink/10 text-content hover:border-ink/30 hover:bg-ink/2'
         }
         ${className}
       `}

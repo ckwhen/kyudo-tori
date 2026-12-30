@@ -34,7 +34,7 @@ export default function Footer({ latestSyncAt }: Props) {
   }
 
   return (
-    <footer className="mt-auto border-t border-canvas/10 bg-ink py-8 text-sm text-canvas/70">
+    <footer className="mt-auto border-t border-canvas/10 bg-ink py-8 text-sm text-canvas-muted">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 md:grid-cols-3">
         <div className="space-y-2 md:pl-16">
           <h4 className={titleClass}>{tFooter('title_sitemap')}</h4>
@@ -99,7 +99,7 @@ export default function Footer({ latestSyncAt }: Props) {
                   target="_blank"
                   rel="noopener noreferrer"
                   title={tFooter('coke_title')}
-                  className="flex w-fit items-center justify-center gap-2 rounded-sm border border-gold/30 bg-moss px-3 py-2 font-semibold text-canvas shadow-sm transition-all hover:scale-[1.02] hover:border-gold hover:bg-[#2e3d2d] active:scale-[0.98]"
+                  className="flex w-fit items-center justify-center gap-2 rounded-sm border border-gold/30 bg-moss px-3 py-2 font-semibold text-canvas shadow-sm transition-all hover:scale-[1.02] hover:border-gold hover:bg-moss/90 active:scale-[0.98]"
                 >
                   <CupSoda className="h-5 w-5" />
                   <span>Buy me an Original Coke</span>
@@ -109,7 +109,7 @@ export default function Footer({ latestSyncAt }: Props) {
           </ul>
         </div>
       </div>
-      <div className="mx-auto mt-10 max-w-6xl border-t border-canvas/5 px-6 pt-6 text-center font-mono text-xs tracking-wide opacity-40">
+      <div className="mx-auto mt-10 max-w-6xl border-t border-canvas/5 px-6 pt-6 text-center font-mono text-xs tracking-wide">
         &copy; 2026 Wen Chih-Kai (Kyudo Tori)
       </div>
     </footer>

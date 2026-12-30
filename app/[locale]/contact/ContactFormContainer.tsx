@@ -9,9 +9,9 @@ import { ERROR_CODES } from '@/shared/utils/error-handler';
 import { NOTIFICATION_CODES } from '@/shared/utils/constants';
 import { tw } from '@/shared/utils/tw';
 
-const labelClass = tw`mb-1.5 block font-bold text-moss opacity-90`;
+const labelClass = tw`mb-1.5 block font-bold text-moss`;
 const inputClass = tw`
-  w-full rounded-md border border-zinc-200 bg-canvas/50 px-3 py-2
+  w-full rounded-md border border-ink/10 bg-canvas/50 px-3 py-2
   transition-colors focus:border-moss focus:outline-none disabled:opacity-50
 `;
 
@@ -93,7 +93,7 @@ export default function ContactFormContainer() {
       <button
         type="submit"
         disabled={isFormSubmitting}
-        className="flex w-full items-center justify-center gap-2 rounded-md bg-moss py-2.5 font-semibold text-canvas shadow-sm transition-all hover:bg-[#2e3d2d] active:scale-[0.98] disabled:bg-zinc-200 disabled:text-zinc-400"
+        className="flex w-full items-center justify-center gap-2 rounded-md bg-moss py-2.5 font-semibold text-canvas shadow-sm transition-all hover:bg-moss/90 active:scale-[0.98] disabled:bg-ink/10 disabled:text-disabled"
       >
         {isFormSubmitting ? (
           <>
@@ -112,10 +112,10 @@ export default function ContactFormContainer() {
 
   return (
     <div className="flex min-h-[85vh] flex-col items-center justify-center px-4 py-12 text-sm">
-      <div className="w-full max-w-md rounded-sm border border-zinc-200 bg-white p-8 shadow-md">
+      <div className="w-full max-w-md rounded-sm border border-ink/10 bg-surface p-8 shadow-md">
         <div className="mb-6 gap-3">
           <h1 className="text-lg font-bold">{tContact('title')}</h1>
-          <p className="mt-0.5 text-zinc-500">{tContact('subtitle')}</p>
+          <p className="mt-0.5 text-muted">{tContact('subtitle')}</p>
         </div>
         {renderForm()}
       </div>

@@ -15,6 +15,7 @@ import {
 import type { Option, RegionOption, RegionOptionData, RankOptionData } from '@/shared/utils/types';
 import { ERROR_CODES, type ErrorCode } from '@/shared/utils/error-handler';
 import { MONTH_KEYS } from '@/shared/utils/date';
+import { tw } from '@/shared/utils/tw';
 import type { ShinsaData, ShinsaTime } from './types';
 import ShinsaFiltersModal, { FilterState } from './ShinsaFiltersModal';
 import ShinsaCard from './ShinsaCard';
@@ -22,15 +23,13 @@ import ShinsaCard from './ShinsaCard';
 const TIME_TABS: { value: ShinsaTime; activeClass: string; dotClass: string }[] = [
   {
     value: 'upcoming',
-    activeClass:
-      'aria-pressed:bg-[#E8F2EC] aria-pressed:text-[#2D6A4F] aria-pressed:border-[#2D6A4F]/30',
-    dotClass: 'bg-[#2D6A4F]',
+    activeClass: tw`aria-pressed:border-pine/30 aria-pressed:bg-pine/5 aria-pressed:text-pine`,
+    dotClass: 'bg-pine',
   },
   {
     value: 'history',
-    activeClass:
-      'aria-pressed:bg-[#F0F1F3] aria-pressed:text-[#5F676F] aria-pressed:border-[#7A828A]/40',
-    dotClass: 'bg-[#7A828A]',
+    activeClass: tw`aria-pressed:border-ink/25 aria-pressed:bg-ink/5 aria-pressed:text-content`,
+    dotClass: 'bg-ink/60',
   },
 ];
 
@@ -171,7 +170,7 @@ export default function ShinsaDashboard({
 
   const renderFilterBadges = () => {
     if (!hasAnyFilter) {
-      return <span className="text-ink/40">{tDashboard('no_filters')}</span>;
+      return <span className="text-muted">{tDashboard('no_filters')}</span>;
     }
 
     return (
@@ -182,7 +181,7 @@ export default function ShinsaDashboard({
               key={`${key}-${value}`}
               className={`
                 inline-flex items-center font-medium
-                text-ink/40 underline decoration-ink/20 underline-offset-4
+                text-muted underline decoration-ink/20 underline-offset-4
                 transition-colors select-none hover:text-moss hover:decoration-moss
               `}
             >
@@ -190,7 +189,7 @@ export default function ShinsaDashboard({
               <button
                 type="button"
                 onClick={() => handleRemoveBadge(key, value)}
-                className="cursor-pointer p-0.5 text-ink/30 transition-colors hover:text-moss active:scale-75"
+                className="cursor-pointer p-0.5 text-muted transition-colors hover:text-moss active:scale-75"
                 aria-label={tDashboard('remove_condition', {
                   condition: getBadgeLabel(key, value),
                 })}
@@ -203,7 +202,7 @@ export default function ShinsaDashboard({
         <button
           type="button"
           onClick={handleClearAllBadges}
-          className="ml-1 cursor-pointer font-medium text-ink/40 underline decoration-ink/20 underline-offset-4 hover:text-moss hover:decoration-moss"
+          className="ml-1 cursor-pointer font-medium text-muted underline decoration-ink/20 underline-offset-4 hover:text-moss hover:decoration-moss"
         >
           {tDashboard('clear_all')}
         </button>
@@ -215,7 +214,7 @@ export default function ShinsaDashboard({
     const isPageOutOfRange = pagination.count > 0;
 
     return (
-      <div className="flex flex-col items-center gap-4 py-16 text-center text-ink/60">
+      <div className="flex flex-col items-center gap-4 py-16 text-center text-muted">
         <p>{tDashboard(isPageOutOfRange ? 'empty.page_out_of_range' : `empty.${time}`)}</p>
         {isPageOutOfRange && (
           <Button onClick={() => goToFirstPage(time)}>
@@ -265,7 +264,7 @@ export default function ShinsaDashboard({
               </div>
             </Button>
             <Button onClick={handleShareLink}>
-              <Share2 className="h-4 w-4 text-ink/70" />
+              <Share2 className="h-4 w-4 text-muted" />
             </Button>
           </div>
         </div>

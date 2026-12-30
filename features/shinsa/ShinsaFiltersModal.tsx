@@ -7,7 +7,7 @@ import { types } from '@/shared/utils';
 import { FilterButton } from '@/shared/components';
 import { tw } from '@/shared/utils/tw';
 
-const sectionTitleClass = tw`font-serif font-bold tracking-wider text-ink/60`;
+const sectionTitleClass = tw`font-serif font-bold tracking-wider text-muted`;
 
 export interface FilterState {
   prefectures: string[];
@@ -86,7 +86,7 @@ export default function ShinsaFiltersModal({
                 className={`
                   cursor-pointer rounded-xl px-3 py-2
                   whitespace-nowrap transition-all
-                  ${isActive ? 'bg-moss font-bold text-canvas' : 'bg-ink/5 font-medium text-ink/70'}
+                  ${isActive ? 'bg-moss font-bold text-canvas' : 'bg-ink/5 font-medium text-content'}
                 `}
               >
                 <span>{region.label}</span>
@@ -142,7 +142,7 @@ export default function ShinsaFiltersModal({
                 <button
                   type="button"
                   onClick={handleToggleSelectAll}
-                  className="flex cursor-pointer items-center justify-center px-2 py-1 text-xs font-medium text-ink/50 underline underline-offset-2 transition-colors select-none hover:text-moss"
+                  className="flex cursor-pointer items-center justify-center px-2 py-1 text-xs font-medium text-muted underline underline-offset-2 transition-colors select-none hover:text-moss"
                 >
                   {selectLabel}
                 </button>
@@ -227,7 +227,7 @@ export default function ShinsaFiltersModal({
               resetFilter();
               onClose();
             }}
-            className="cursor-pointer rounded-full p-1.5 text-ink/40 transition-colors hover:bg-ink/5 hover:text-ink active:scale-95"
+            className="cursor-pointer rounded-full p-1.5 text-muted transition-colors hover:bg-ink/5 hover:text-ink active:scale-95"
             aria-label={tModal('close_window')}
           >
             <X className="h-4 w-4" />
@@ -252,7 +252,7 @@ export default function ShinsaFiltersModal({
           <button
             type="button"
             onClick={resetFilter}
-            className="cursor-pointer font-bold text-ink/50 transition-colors select-none hover:text-ink active:scale-98"
+            className="cursor-pointer font-bold text-muted transition-colors select-none hover:text-ink active:scale-98"
           >
             {tModal('clear_all')}
           </button>
@@ -262,7 +262,7 @@ export default function ShinsaFiltersModal({
               onApply(tempFilters);
               onClose();
             }}
-            className="cursor-pointer rounded-md bg-moss px-7 py-2 font-bold tracking-wider text-canvas shadow-xs transition-colors hover:bg-ink active:scale-[0.97]"
+            className="cursor-pointer rounded-md bg-moss px-7 py-2 font-bold tracking-wider text-canvas shadow-xs transition-colors hover:bg-moss/90 active:scale-[0.97]"
           >
             {tModal('confirm')}
           </button>
