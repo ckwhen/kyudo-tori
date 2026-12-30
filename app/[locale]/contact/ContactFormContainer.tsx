@@ -2,13 +2,14 @@
 
 import { useState, SubmitEvent } from 'react';
 import { Send, Loader2 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useAppToast } from '@/shared/hooks';
 import { type ActionResponse } from '@/shared/utils/types';
 import { ERROR_CODES } from '@/shared/utils/error-handler';
 import { NOTIFICATION_CODES } from '@/shared/utils/constants';
 
 export default function ContactFormContainer() {
+  const locale = useLocale();
   const tContact = useTranslations('contact');
   const { showError, showNotification } = useAppToast();
   const [ formData, setFormData ] = useState({ name: '', email: '', message: '' });
@@ -20,7 +21,7 @@ export default function ContactFormContainer() {
     setStatus('submitting');
 
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(`/${locale}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
