@@ -10,7 +10,7 @@ const WISH_FORM_URLS: Record<string, string> = {
   ja: 'https://forms.gle/gJTq8edY4JpkNAB16',
   en: 'https://forms.gle/ahgNoAbMoVJMoevq7',
 };
-const titleClass = tw`font-bold tracking-widest text-canvas uppercase`;
+const titleClass = tw`font-bold tracking-widest text-ink uppercase`;
 
 type Props = {
   latestSyncAt: string | null;
@@ -34,18 +34,18 @@ export default function Footer({ latestSyncAt }: Props) {
   }
 
   return (
-    <footer className="mt-auto border-t border-canvas/10 bg-ink py-8 text-sm text-canvas-muted">
+    <footer className="mt-auto border-t border-ink/10 py-8 text-sm text-muted">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 md:grid-cols-3">
         <div className="space-y-2 md:pl-16">
           <h4 className={titleClass}>{tFooter('title_sitemap')}</h4>
           <ul className="space-y-2">
             <li>
-              <Link href="/" className="transition-colors hover:text-gold">
+              <Link href="/" className="transition-colors hover:text-moss">
                 {tFooter('link_shinsa')}
               </Link>
             </li>
             <li>
-              <Link href="/about" className="transition-colors hover:text-gold">
+              <Link href="/about" className="transition-colors hover:text-moss">
                 {tFooter('link_about')}
               </Link>
             </li>
@@ -55,7 +55,7 @@ export default function Footer({ latestSyncAt }: Props) {
         <div className="space-y-2">
           <h4 className={titleClass}>{tFooter('title_changelog')}</h4>
           <div>
-            <div className="text-gold">
+            <div>
               {tFooter('last_proofread', { date: formatLatestSyncAt })}
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function Footer({ latestSyncAt }: Props) {
               href={WISH_FORM_URLS[currentLocale] || WISH_FORM_URLS['zh']}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 underline-offset-4 transition-colors duration-200 hover:text-gold hover:underline"
+              className="inline-flex items-center gap-1 underline-offset-4 transition-colors duration-200 hover:text-moss hover:underline"
             >
               {tFooter('link_wish_prefectures')}
               <SquareArrowOutUpRight className="h-4 w-4 shrink-0" />
@@ -85,7 +85,7 @@ export default function Footer({ latestSyncAt }: Props) {
             <li>
               <Link
                 href="/contact"
-                className="flex w-fit items-center gap-1 transition-colors hover:text-gold"
+                className="flex w-fit items-center gap-1 transition-colors hover:text-moss"
               >
                 <Mail className="h-4 w-4" />
                 <span>{tFooter('link_contact')}</span>
