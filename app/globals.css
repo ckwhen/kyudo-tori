@@ -5,10 +5,10 @@
   --color-*: initial;
 
   /* 基本色：深淺用透明度調整，例如 border-ink/10 */
-  --color-canvas: #F4F4F0;
-  --color-surface: #FFFFFF;
+  --color-canvas: #F7F3EA;
+  --color-surface: #FFFDF8;
   --color-ink: #2A363B;
-  --color-moss: #3A4D39;
+  --color-moss: #5A6E5C;
   --color-pine: #2D6A4F;
   --color-gold: #E6AD12;
 
