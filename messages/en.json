@@ -22,7 +22,10 @@
   "locale_switcher": {
     "zh-tw": "Chinese (Traditional)",
     "ja": "Japanese",
-    "en": "English"
+    "en": "English",
+    "zh-tw_short": "ZH",
+    "ja_short": "JP",
+    "en_short": "EN"
   },
   "shinsa_dashboard": {
     "filter": "Filters",

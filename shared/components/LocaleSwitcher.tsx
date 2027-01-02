@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { Earth, ChevronDown, Check } from 'lucide-react';
+import { Globe, ChevronDown, Check } from 'lucide-react';
 
 export default function LocaleSwitcher() {
   const currentLocale = useLocale();
@@ -15,9 +15,9 @@ export default function LocaleSwitcher() {
 
   const tSwitcher = useTranslations('locale_switcher');
   const langOptions = [
-    { code: 'zh-tw', label: tSwitcher('zh-tw') },
-    { code: 'ja', label: tSwitcher('ja') },
-    { code: 'en', label: tSwitcher('en') },
+    { code: 'zh-tw', label: tSwitcher('zh-tw'), short: tSwitcher('zh-tw_short') },
+    { code: 'ja', label: tSwitcher('ja'), short: tSwitcher('ja_short') },
+    { code: 'en', label: tSwitcher('en'), short: tSwitcher('en_short') },
   ];
 
   const handleLocaleChange = (nextLocale: string) => {
@@ -43,7 +43,7 @@ export default function LocaleSwitcher() {
     };
   }, []);
 
-  const currentLabel = langOptions.find((opt) => opt.code === currentLocale)?.label || 'Language';
+  const currentOption = langOptions.find((opt) => opt.code === currentLocale);
 
   return (
     <div className="relative inline-block text-left" ref={dropdownRef}>
@@ -52,16 +52,17 @@ export default function LocaleSwitcher() {
         disabled={isPending}
         onClick={() => setIsOpen(!isOpen)}
         className={`
-          inline-flex min-w-38 cursor-pointer items-center gap-2 rounded-md border border-ink/15 bg-ink/5 py-1.5
+          inline-flex cursor-pointer items-center gap-2 rounded-md border border-ink/15 bg-ink/5 py-1.5
           pr-2 pl-3
-          text-sm font-medium text-ink transition-all
+          text-sm font-medium text-muted transition-all
           duration-200 hover:bg-canvas/20 disabled:opacity-50
         `}
       >
         <span className="shrink-0">
-          <Earth />
+          <Globe />
         </span>
-        <span>{currentLabel}</span>
+        <span className="sm:hidden">{currentOption?.short}</span>
+        <span className="hidden sm:inline">{currentOption?.label}</span>
         <span
           className={`
           ml-auto
