@@ -52,9 +52,9 @@ export default function LocaleSwitcher() {
         disabled={isPending}
         onClick={() => setIsOpen(!isOpen)}
         className={`
-          inline-flex min-w-38 cursor-pointer items-center gap-2 rounded-md border border-canvas/20 bg-canvas/10 py-1.5
+          inline-flex min-w-38 cursor-pointer items-center gap-2 rounded-md border border-ink/15 bg-ink/5 py-1.5
           pr-2 pl-3
-          text-sm font-medium text-canvas transition-all
+          text-sm font-medium text-ink transition-all
           duration-200 hover:bg-canvas/20 disabled:opacity-50
         `}
       >
