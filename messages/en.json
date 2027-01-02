@@ -47,6 +47,8 @@
     "unknown_prefecture": "Unknown Prefecture",
     "unknown_federation": "Unknown Federation",
     "start_date": "Date (Japan)",
+    "month_label": "{month}",
+    "date_japan": "Japan",
     "location_name": "Location",
     "info_stage": {
       "outline": "Outline only",
