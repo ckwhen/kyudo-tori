@@ -60,7 +60,10 @@ export default async function LocaleLayout({ children, params }: Readonly<Layout
   setRequestLocale(locale);
 
   const messages = await getMessages();
-  const latestSyncAtRes = await shinsaServices.getLatestSyncAt();
+  const [latestSyncAtRes, coveredPrefecturesRes] = await Promise.all([
+    shinsaServices.getLatestSyncAt(),
+    shinsaServices.getCoveredPrefectures(),
+  ]);
 
   return (
     <html lang={locale}>
@@ -72,7 +75,10 @@ export default async function LocaleLayout({ children, params }: Readonly<Layout
 
             <div className="grow">{children}</div>
 
-            <Footer latestSyncAt={latestSyncAtRes?.data || null} />
+            <Footer
+              latestSyncAt={latestSyncAtRes?.data || null}
+              coveredPrefectureCount={coveredPrefecturesRes.data?.length ?? null}
+            />
           </LucideProvider>
         </NextIntlClientProvider>
       </body>

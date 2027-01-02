@@ -1,7 +1,6 @@
 import { useTranslations, useFormatter, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { SquareArrowOutUpRight, Mail, CupSoda } from 'lucide-react';
-import { SUPPORTED_PREFECTURE_CODES } from '@/shared/utils/constants';
 import { getDateByTimezone, UTC_TIMEZONE, DEFAULT_DATE_TEXT } from '@/shared/utils/date';
 import { tw } from '@/shared/utils/tw';
 
@@ -14,9 +13,10 @@ const titleClass = tw`font-bold tracking-widest text-ink uppercase`;
 
 type Props = {
   latestSyncAt: string | null;
+  coveredPrefectureCount: number | null;
 };
 
-export default function Footer({ latestSyncAt }: Props) {
+export default function Footer({ latestSyncAt, coveredPrefectureCount }: Props) {
   const currentLocale = useLocale();
   const format = useFormatter();
   const tFooter = useTranslations('landing_page.footer');
@@ -59,13 +59,12 @@ export default function Footer({ latestSyncAt }: Props) {
               {tFooter('last_proofread', { date: formatLatestSyncAt })}
             </div>
           </div>
-          <div>
-            <span>
-              {tFooter('supported_prefectures', {
-                count: SUPPORTED_PREFECTURE_CODES.length,
-              })}
-            </span>
-          </div>
+          {/* 查詢失敗時不顯示數量 */}
+          {coveredPrefectureCount !== null && (
+            <div>
+              <span>{tFooter('supported_prefectures', { count: coveredPrefectureCount })}</span>
+            </div>
+          )}
           <div>
             <a
               href={WISH_FORM_URLS[currentLocale] || WISH_FORM_URLS['zh']}
