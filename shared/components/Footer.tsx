@@ -109,7 +109,7 @@ export default function Footer({ latestSyncAt, coveredPrefectureCount }: Props) 
         </div>
       </div>
       <div className="mx-auto mt-10 max-w-6xl border-t border-canvas/5 px-6 pt-6 text-center font-mono text-xs tracking-wide">
-        &copy; 2026 Wen Chih-Kai (Kyudo Tori)
+        &copy; {new Date().getFullYear()} Wen Chih-Kai (Kyudo Tori)
       </div>
     </footer>
   );
