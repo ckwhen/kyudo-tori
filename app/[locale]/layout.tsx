@@ -5,6 +5,7 @@ import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Toaster } from 'sonner';
+import { LucideProvider } from 'lucide-react';
 import { routing, locales, Locale } from '@/i18n/routing';
 import { Header, Footer } from '@/shared/components';
 import { type PageLocaleParams } from '@/shared/utils/types';
@@ -66,11 +67,13 @@ export default async function LocaleLayout({ children, params }: Readonly<Layout
       <body className="flex min-h-screen flex-col antialiased">
         <Toaster position="top-center" closeButton />
         <NextIntlClientProvider messages={messages}>
-          <Header />
+          <LucideProvider strokeWidth={1.5}>
+            <Header />
 
-          <div className="grow">{children}</div>
+            <div className="grow">{children}</div>
 
-          <Footer latestSyncAt={latestSyncAtRes?.data || null} />
+            <Footer latestSyncAt={latestSyncAtRes?.data || null} />
+          </LucideProvider>
         </NextIntlClientProvider>
       </body>
     </html>
