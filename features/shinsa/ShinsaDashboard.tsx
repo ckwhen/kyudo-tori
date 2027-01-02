@@ -256,7 +256,7 @@ export default function ShinsaDashboard({
               </Button>
             ))}
           </div>
-          <div className="flex items-end gap-2">
+          <div className="flex items-end self-end gap-2">
             <Button onClick={() => setIsFilterOpen(true)}>
               <div className="flex items-center gap-2.5">
                 <SlidersHorizontal className="h-4 w-4 text-moss/70" />

@@ -127,7 +127,11 @@ export default function ShinsaCard({ data }: Props) {
       `}
     >
       <div className="w-18 shrink-0 border-r border-ink/10 pr-4">
-        {startAtJSTObj && renderDate(startAtJSTObj)}
+        {startAtJSTObj ? (
+          renderDate(startAtJSTObj)
+        ) : (
+          <span className="text-xl font-bold text-muted">{tCard('date_tbd')}</span>
+        )}
       </div>
       <div className="min-w-0 flex-1 pl-4">
         <div className="mb-3 flex flex-wrap items-start justify-between gap-2">

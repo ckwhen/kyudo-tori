@@ -1,11 +1,11 @@
 {
   "metadata": {
     "title": "Kyudo Tori | Shinsa Info",
-    "description": "A structured shinsa information directory built for Kyudo enthusiasts.",
-    "defaultDescription": "日本弓道結構化審查情報"
+    "description": "A shinsa information directory built for Kyudo enthusiasts.",
+    "defaultDescription": "Kyudo shinsa information in Japan"
   },
   "landing_page": {
-    "subtitle": "All Japan Kyudo Shinsa Information. Structured Search Platform.",
+    "subtitle": "Know the Way. Mark the Time.",
     "footer": {
       "title_sitemap": "SITEMAP",
       "title_changelog": "CHANGELOG",
@@ -22,7 +22,10 @@
   "locale_switcher": {
     "zh-tw": "Chinese (Traditional)",
     "ja": "Japanese",
-    "en": "English"
+    "en": "English",
+    "zh-tw_short": "ZH",
+    "ja_short": "JP",
+    "en_short": "EN"
   },
   "shinsa_dashboard": {
     "filter": "Filters",
@@ -46,6 +49,7 @@
     "default_kyudojo": "Designated Kyudojo",
     "unknown_prefecture": "Unknown Prefecture",
     "unknown_federation": "Unknown Federation",
+    "date_tbd": "Date TBD",
     "start_date": "Date (Japan)",
     "month_label": "{month}",
     "date_japan": "Japan",

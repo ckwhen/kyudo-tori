@@ -1,11 +1,11 @@
 {
   "metadata": {
     "title": "Kyudo Tori | 弓道審査情報",
-    "description": "弓道愛好家の利益と利便性のために開発された、各地の審査情報がひと目でわかる構造化プラットフォーム",
-    "defaultDescription": "日本弓道結構化審查情報"
+    "description": "弓道愛好家のために、各地の審査情報をひと目で確認できるプラットフォーム",
+    "defaultDescription": "日本の弓道審査情報"
   },
   "landing_page": {
-    "subtitle": "全日本弓道審査情報 · 構造化検索プラットフォーム",
+    "subtitle": "Know the Way. Mark the Time.",
     "footer": {
       "title_sitemap": "SITEMAP",
       "title_changelog": "CHANGELOG",
@@ -22,7 +22,10 @@
   "locale_switcher": {
     "zh-tw": "中国語 (繁体字)",
     "ja": "日本語",
-    "en": "英語"
+    "en": "英語",
+    "zh-tw_short": "繁",
+    "ja_short": "日",
+    "en_short": "EN"
   },
   "shinsa_dashboard": {
     "filter": "検索条件",
@@ -46,6 +49,7 @@
     "default_kyudojo": "指定弓道場",
     "unknown_prefecture": "不明な県",
     "unknown_federation": "未知の連盟",
+    "date_tbd": "日付未定",
     "start_date": "実施日（日本時間）",
     "month_label": "{month}月",
     "date_japan": "日本時間",
