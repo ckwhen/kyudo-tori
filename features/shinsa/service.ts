@@ -213,6 +213,23 @@ export async function getFilterOptionsGroup(): Promise<ActionResponse<FilterOpti
   });
 }
 
+// 已有審查資料（含歷史資料）的都道府縣
+export async function getCoveredPrefectures(): Promise<ActionResponse<string[]>> {
+  return safeDatabaseCall(async () => {
+    const rows = await db
+      .selectDistinct({ code: prefectures.code })
+      .from(shinsas)
+      .innerJoin(federations, eq(shinsas.federationId, federations.id))
+      .innerJoin(prefectures, eq(federations.prefectureCode, prefectures.code))
+      .orderBy(asc(prefectures.code));
+
+    return {
+      data: rows.map((r) => r.code),
+      meta: {}
+    };
+  });
+}
+
 export async function getLatestSyncAt(): Promise<ActionResponse<string | null>> {
   return safeDatabaseCall(async () => {
     const [ latestShinsa ] = await db
